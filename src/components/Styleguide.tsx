@@ -8,6 +8,7 @@ type Typography = {
 
 const typographies: Typography[] = [
   { name: 'Display / Hook', className: 'text-display', spec: 'Jersey 25 · 72px · lh 1.0 · tracking 0' },
+  { name: 'Chapter / Número', className: 'text-chapter', spec: 'Jersey 25 · 144px (96px mobile) · lh 1.0 · tracking 0' },
   { name: 'Headline / Title', className: 'text-headline', spec: 'Raleway Bold · 48px · lh 1.1 · tracking -0.48px' },
   { name: 'Body / Explanation', className: 'text-body', spec: 'Raleway Medium · 18px · lh 1.5 · tracking 0' },
   { name: 'Caption / Subtitle', className: 'text-caption', spec: 'Raleway SemiBold · 14px · lh 1.4 · tracking 0' },

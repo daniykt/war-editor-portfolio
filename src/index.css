@@ -12,6 +12,14 @@
     --color-primary: #f5e8c7;
     --color-accent: #c6d3f5;
     --color-text: #f5f4f0;
+    --color-surface: #221f1e;   /* fundo da cartela (D17) */
+
+    --animate-cartela: cartela 0.8s step-end infinite;
+    @keyframes cartela {
+        0%   { opacity: 0.12; }
+        50%  { opacity: 0.2; }
+        100% { opacity: 0.12; }
+    }
 
     --font-sans: 'Raleway Variable', sans-serif;      
     --font-display: 'Jersey 25', sans-serif;          
@@ -130,6 +138,22 @@
     @variant md {
         font-size: 9rem;      /* 144px a partir de md */
     }
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+@utility text-index {
+    font-family: var(--font-display);
+    font-size: 1.75rem;       /* 28px: número do card */
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+@utility text-index-sm {
+    font-family: var(--font-display);
+    font-size: 1.375rem;      /* 22px: número do reel de 160px no mobile (D13) */
     font-weight: 400;
     line-height: 1;
     letter-spacing: 0;

@@ -17,11 +17,10 @@ export const videos: readonly Video[] = [
   { id: 'qqqibaB-rbk', titleKey: 'videos.th2.title', category: 'talking-head', format: 'landscape' },
   { id: 'uDB9e9qUeH4', titleKey: 'videos.th3.title', category: 'talking-head', format: 'landscape' },
   { id: 'ApgRVtDgl7M', titleKey: 'videos.th4.title', category: 'talking-head', format: 'landscape' },
-  // TODO: confirmar a categoria dos reels
-  { id: 'SmUtlii7iT8', titleKey: 'videos.th5.title', category: 'talking-head', format: 'portrait' },
-  { id: 'g7SNBUlZRZQ', titleKey: 'videos.th6.title', category: 'talking-head', format: 'portrait' },
   { id: 'scu7YDEU5kc', titleKey: 'videos.mo1.title', category: 'motion', format: 'landscape' },
   { id: 'ZZe3TkmJmP8', titleKey: 'videos.mo2.title', category: 'motion', format: 'landscape' },
+  { id: 'SmUtlii7iT8', titleKey: 'videos.mo3.title', category: 'motion', format: 'portrait' },
+  { id: 'g7SNBUlZRZQ', titleKey: 'videos.mo4.title', category: 'motion', format: 'portrait' },
 ]
 
 // Fica fora da lista: não pertence a nenhuma seção e é sempre o 00

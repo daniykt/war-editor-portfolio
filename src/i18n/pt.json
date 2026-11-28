@@ -42,6 +42,24 @@
   },
   "sections": {
     "talkingHead": { "title": "O trabalho deve explicar a qualidade." },
-    "motion": { "title": "Um outro lado do trabalho." }
+    "motion": { "title": "Um outro lado do trabalho." },
+    "feedback": {
+      "eyebrow": "DEPOIMENTOS",
+      "title": "Bom trabalho é lembrado. Trabalho confiável é indicado."
+    }
+  },
+  "testimonials": {
+    "unit": "inscritos",
+    "quoteLang": "pt-BR",
+    "eliel": {
+      "quote": "“Ele é muito comprometido com as demandas de trabalho, entende rápido exatamente o que eu preciso e consegue traduzir isso perfeitamente na edição. Se eu tivesse que destacar uma qualidade, diria que é a pontualidade.”",
+      "recommendation": "Recomendo fortemente o trabalho dele.",
+      "subscribers": "196K"
+    },
+    "edson": {
+      "quote": "“As edições dele são incrivelmente envolventes e dinâmicas. Elas aumentaram significativamente a retenção dos meus vídeos e fizeram minhas visualizações dispararem. O público simplesmente amou.”",
+      "recommendation": "Recomendo muito o trabalho dele a todos.",
+      "subscribers": "40,2K"
+    }
   }
 }

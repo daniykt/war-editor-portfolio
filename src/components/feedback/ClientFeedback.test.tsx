@@ -1,0 +1,55 @@
+import { render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
+
+import { ClientFeedback } from '@/components/feedback/ClientFeedback'
+import { LanguageProvider } from '@/i18n/LanguageProvider'
+import type { Language } from '@/i18n/types'
+
+function renderFeedback(language: Language = 'pt') {
+  localStorage.setItem('war-language', language)
+  return render(
+    <LanguageProvider>
+      <ClientFeedback />
+    </LanguageProvider>,
+  )
+}
+
+describe('ClientFeedback', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('anuncia o título da seção como heading de nível 2', () => {
+    renderFeedback()
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Bom trabalho é lembrado. Trabalho confiável é indicado.' }),
+    ).toBeInTheDocument()
+  })
+
+  it('mostra os 2 depoimentos como figure', () => {
+    renderFeedback()
+    expect(screen.getAllByRole('figure')).toHaveLength(2)
+  })
+
+  it('marca cada citação como pt-BR em português', () => {
+    const { container } = renderFeedback()
+    const quotes = container.querySelectorAll('blockquote')
+    expect(quotes).toHaveLength(2)
+    quotes.forEach((quote) => expect(quote).toHaveAttribute('lang', 'pt-BR'))
+  })
+
+  it('marca cada citação como en em inglês', () => {
+    const { container } = renderFeedback('en')
+    const quotes = container.querySelectorAll('blockquote')
+    expect(quotes).toHaveLength(2)
+    quotes.forEach((quote) => expect(quote).toHaveAttribute('lang', 'en'))
+  })
+
+  it('mostra nome, canal e inscritos dos 2 depoimentos no idioma ativo', () => {
+    renderFeedback()
+    expect(screen.getByText('Eliel Barcelos')).toBeInTheDocument()
+    expect(screen.getByText('Aeroporto')).toBeInTheDocument()
+    expect(screen.getByText('196K inscritos')).toBeInTheDocument()
+    expect(screen.getByText('Edson')).toBeInTheDocument()
+    expect(screen.getByText('Matemática com o Edson')).toBeInTheDocument()
+    expect(screen.getByText('40,2K inscritos')).toBeInTheDocument()
+  })
+})

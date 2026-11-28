@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 type LowerThirdProps = {
   name: string
   detail: string // canal (depoimento) ou função (About)
+  photo?: string // endereço da imagem (depoimentos)
   stat?: { value: string; unit: string } // ex.: 1.2M + inscritos
   overPhoto?: boolean // About: degradê atrás e número maior
   className?: string
@@ -26,7 +27,7 @@ const piece: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: stopMotion } },
 }
 
-export function LowerThird({ name, detail, stat, overPhoto = false, className }: LowerThirdProps) {
+export function LowerThird({ name, detail, photo, stat, overPhoto = false, className }: LowerThirdProps) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -39,9 +40,22 @@ export function LowerThird({ name, detail, stat, overPhoto = false, className }:
       <m.span aria-hidden="true" variants={line} style={{ originX: 0 }} className="block h-0.5 bg-primary" />
 
       <m.div variants={content} className="flex items-start justify-between gap-4 pt-4.5">
-        <m.div variants={piece} className="min-w-0">
-          <p className="text-subtitle text-text">{name}</p>
-          <p className="mt-0.5 text-label text-primary">{detail}</p>
+        <m.div variants={piece} className="flex min-w-0 items-start gap-3">
+          {photo && (
+            <img
+              src={photo}
+              alt=""
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
+              className="size-12 shrink-0 border border-primary object-cover"
+            />
+          )}
+          <div className="min-w-0">
+            <p className="text-subtitle text-text">{name}</p>
+            <p className="mt-0.5 text-label text-primary">{detail}</p>
+          </div>
         </m.div>
 
         {stat && (

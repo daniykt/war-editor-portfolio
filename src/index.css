@@ -192,6 +192,14 @@
     letter-spacing: 0;
 }
 
+@utility text-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;      /* 18px: nome no Lower Third */
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
 @utility text-caption {
     font-family: var(--font-sans);
     font-size: 0.875rem;      /* 14px */

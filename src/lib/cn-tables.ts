@@ -25,11 +25,11 @@ const DZ = (s: string): Int32Array => {
     }
     return out
 }
-const GROUP_COUNT = 127
+const GROUP_COUNT = 136
 const customValidatorNames: string[] = []
-const edgeStart = PS(U("C2002021200000020000102007100200000020050000022001020030020202001000"))
-const labelStart = PS(U("1168413152111111911651144111332524131111711661111116322533225255117"))
-const labelText = "abcursordurationeasefgaphinsetlemoprstunderlinewznimatespectgorderttom-btlexont-xadingftax-wbin-lrtx-screenhwpacityutlineblrtxioundedghtng-bhrinkizeextoprackingnsitionlate-xy-offset"
+const edgeStart = PS(U("C200202120000002002010010200710020000002006000000220010300030020202001000"))
+const labelStart = PS(U("116841115211111191165114411133235252413111171166111111163228533225255117"))
+const labelText = "abcursordurationeasefghinsetlemoprstunderlinewznimatespectgorderttom-btlexontaprid-cols-xadingftax-wbin-lrtx-screenhwpacityutlineblrtxyioundedghtng-bcroll-pxhrinkizeextoprackingnsitionlate-xy-offset"
 // pre-order tree: targets derived from edge counts via subtree sizes
 const edgeTarget = (() => {
     const N = edgeStart.length - 1
@@ -48,21 +48,21 @@ const edgeTarget = (() => {
     }
     return out
 })()
-const nodeGroup = U("0000000406700000g0000000000E0000000000N000000000VXY0Z0000000`000q000", 1)
+const nodeGroup = U("0000000406700000j000j000000000F0000000000O0000000000XZ[00]0000000c000u000", 1)
 // vlists = op-pattern pool + per-list refs; the engine indexes these directly
-const vlistPat = PS(U("233634335351363"))
-const vlistOps = U("324230325B:0325B:4325532542H<C=13258432588328B:032632")
-const vlistRef = U("012344506078955595:;95:99996499999953<<65=500556:>")
-const vlistGroup = DZ("002002002002002002002000202002020020200200200020002000200200020000020020002000020020020020020020020020020020020020020002002002002002002000200200200020202000200020020000200")
+const vlistPat = PS(U("233634335335136"))
+const vlistOps = U("324230325B:0325B:4325532542H<C=13256328432588328B:032")
+const vlistRef = U("0123445060789:55595;<95;999964999999953==965>500556;:")
+const vlistGroup = DZ("002002002002002002002000202002020020200200200200020002000200200020000020020002000020020020020020020020020020020020020020020002002002002002002002000200200200020202000200020020000200")
 // nodeVlist rebuilt sparse: (anchor deltas, vlist ids)
 const nodeVlist = (() => {
-    const out = new Int32Array(68).fill(-1)
-    const A = DZ("42444222224222224242242222242222222622242424442422")
-    const V = DZ("02222222222222222222222222222222222222222222222222")
+    const out = new Int32Array(73).fill(-1)
+    const A = DZ("42444222224244222424224222224222222226222422424442422")
+    const V = DZ("02222222222222222222222222222222222222222222222222222")
     for (let i = 0; i < A.length; i++) out[A[i]!] = V[i]!
     return out
 })()
-const SETS = "container | block contents flow-root grid hidden inline inline-block inline-flex inline-grid inline-table list-item table table-caption table-cell table-column table-column-group table-footer-group table-header-group table-row table-row-group| not-sr-only sr-only|isolat e ion-auto|object- contain cover fill none scale-down|overflow- auto clip hidden scroll visible| absolute fixed relative static sticky| collapse invisible visible|justify- around baseline between center center-safe end end-safe evenly normal start stretch|justify-self- auto center center-safe end end-safe start stretch|items- baseline baseline-last center center-safe end end-safe start stretch| line-through no-underline overline| capitalize lowercase normal-case uppercase|truncate |whitespace- break-spaces normal nowrap pre pre-line pre-wrap|pointer-events- auto none|select- all auto none text| accordion-down accordion-up bounce caret-blink cartela collapsible-down collapsible-up in none out ping pulse spin| auto square video|clip- border content padding text| auto full px| alias all-scroll auto cell col-resize context-menu copy crosshair default e-resize ew-resize grab grabbing help move n-resize ne-resize nesw-resize no-drop none not-allowed ns-resize nw-resize nwse-resize pointer progress row-resize s-resize se-resize sw-resize text vertical-text w-resize wait zoom-in zoom-out|initial | in in-out initial linear out| col col-reverse row row-reverse| auto initial none| black bold extrabold extralight light medium normal semibold thin|px | auto dvh dvw fit full lh lvh lvw max min px screen svh svw| loose none normal px relaxed snug tight| auto dvh dvw fit full lvh lvw max min none prose px svh svw| auto px| auto dvh dvw fit full lh lvh lvw max min none px screen svh svw| auto dvh dvw fit full lvh lvw max min none px screen svh svw| dashed dotted double hidden none solid|inset | 2xl 3xl 4xl full lg md none sm xl| auto dvh dvw fit full lvh lvw max min px svh svw|base | center end justify left right start| clip ellipsis| body caption chapter display headline index index-sm|label | normal tight tighter wide wider widest| all colors none opacity shadow transform| full px|auto | auto dvh dvw fit full lvh lvw max min px screen svh svw".split('|').map((s) => {
+const SETS = "container | block contents flow-root hidden inline inline-block inline-flex inline-grid inline-table list-item table table-caption table-cell table-column table-column-group table-footer-group table-header-group table-row table-row-group| not-sr-only sr-only|isolat e ion-auto|object- contain cover fill none scale-down|overflow- auto clip hidden scroll visible|overflow-x- auto clip hidden scroll visible| absolute fixed relative static sticky| collapse invisible visible|justify- around baseline between center center-safe end end-safe evenly normal start stretch|justify-self- auto center center-safe end end-safe start stretch|items- baseline baseline-last center center-safe end end-safe start stretch| line-through no-underline overline| capitalize lowercase normal-case uppercase|truncate |whitespace- break-spaces normal nowrap pre pre-line pre-wrap|pointer-events- auto none|snap- align-none center end start|snap- both none x y|snap- mandatory proximity|select- all auto none text| accordion-down accordion-up bounce caret-blink cartela collapsible-down collapsible-up in none out ping pulse spin| auto square video|clip- border content padding text| auto full px| alias all-scroll auto cell col-resize context-menu copy crosshair default e-resize ew-resize grab grabbing help move n-resize ne-resize nesw-resize no-drop none not-allowed ns-resize nw-resize nwse-resize pointer progress row-resize s-resize se-resize sw-resize text vertical-text w-resize wait zoom-in zoom-out|initial | in in-out initial linear out| col col-reverse row row-reverse| auto initial none| black bold extrabold extralight light medium normal semibold thin|px | none subgrid| auto dvh dvw fit full lh lvh lvw max min px screen svh svw| loose none normal px relaxed snug tight| auto dvh dvw fit full lvh lvw max min none prose px svh svw| auto px| auto dvh dvw fit full lh lvh lvw max min none px screen svh svw| auto dvh dvw fit full lvh lvw max min none px screen svh svw| dashed dotted double hidden none solid|inset | 2xl 3xl 4xl full lg md none sm xl| auto dvh dvw fit full lvh lvw max min px svh svw|base | center end justify left right start| clip ellipsis| body caption chapter display headline index index-sm|label | normal tight tighter wide wider widest| all colors none opacity shadow transform| full px|auto | auto dvh dvw fit full lvh lvw max min px screen svh svw".split('|').map((s) => {
     const tails = s.split(' ')
     const prefix = tails.shift()!
     for (let i = 0; i < tails.length; i++) {
@@ -70,14 +70,14 @@ const SETS = "container | block contents flow-root grid hidden inline inline-blo
     }
     return tails
 })
-const AA = DZ("00000000000000000424<222402222242444222226222222622264000024442422")
-const AG = DZ("2222222222222222¹2º­222ª§242222222222222222222zs242n?B2m2222222")
-const AS = DZ("02222222222222222222222222222?0BAD22230006=00000=N20222222[^220221")
-const litAnchor = new Int32Array(351)
-const litGroup = new Int32Array(351)
-const litPool = new Int32Array(351)
+const AA = DZ("000000000000000000000424<222402442224244422222622222226222444000024442422")
+const AG = DZ(" 22222222222222222222Ç2È»222¸µ24222222222222222222222}2242vEH2u2222222")
+const AS = DZ("0222222222222222222222222222222222A0DCF22230006?000000=P20CF22222]`220221")
+const litAnchor = new Int32Array(369)
+const litGroup = new Int32Array(369)
+const litPool = new Int32Array(369)
 let poolText = ''
-const poolOffsets = new Int32Array(430)
+const poolOffsets = new Int32Array(460)
 {
     const tailRef = new Map()
     let nextRef = 0
@@ -100,12 +100,12 @@ const poolOffsets = new Int32Array(430)
     }
 }
 // conflict adjacency (engine builds claim bitmask CSR at init)
-const adjGid = DZ("62>642D6:8242NR2")
-const adjStart = PS(U("::32:44:4>223267"))
-const adjTgt = DZ("Ĉ22222ąĈĉČ222222222222»¬2222{AiH®2QÄ2¹1F2222£132¢2¡1®222£¦2222222212w6¢2223qm<hq¬om<hq")
-const patGid = U("[")
-const patTgt = U("B")
-const postfixLookupGroups = U("®")
+const adjGid = DZ("62>662D6:282242NZ2")
+const adjStart = PS(U("::32:44:44>2423267"))
+const adjTgt = DZ("Ē22222ďĒēĖ222222222222Å¶2222CmJ¸2SÌ2Á1F2¢222«132ª2©1®2«5¸222©¬2222222212V222Ï{6®2Y\\1ys>lwºws>lw ")
+const patGid = U("^")
+const patTgt = U("C")
+const postfixLookupGroups = U("·")
 const orderSensitiveModifiers = "* ** after backdrop before details-content file first-letter first-line marker placeholder selection"
 export default {
     GROUP_COUNT, customValidatorNames, edgeStart, labelStart, labelText,

@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { XIcon } from 'lucide-react'
+import type { VideoFormat } from '@/data/videos'
 import {
   Dialog,
   DialogClose,
@@ -11,13 +12,11 @@ import {
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 
-type VideoAspect = 'landscape' | 'portrait'
-
 type VideoModalProps = {
   videoId: string
   title: string
   meta?: string
-  aspect?: VideoAspect
+  aspect?: VideoFormat
   trigger: ReactElement
 }
 

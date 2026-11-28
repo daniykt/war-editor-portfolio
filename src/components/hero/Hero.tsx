@@ -27,6 +27,10 @@ export function Hero() {
       <div className="flex flex-1 flex-col gap-12 pt-9 md:pt-12 xl:flex-row xl:items-center xl:justify-between xl:gap-20 xl:pt-0">
         {/* Texto: passo 3 */}
         <div className={cn('flex w-full min-w-0 flex-col xl:w-160 items-start', !fontReady && 'invisible')}>
+          <p className="mb-10 text-label text-text">
+            <span className="sm:hidden">{t('hero.eyebrowShort')}</span>
+            <span className="hidden sm:inline">{t('hero.eyebrow')}</span>
+          </p>
           <HeroHook play={fontReady} onComplete={() => setHookDone(true)} />
 
           <m.p

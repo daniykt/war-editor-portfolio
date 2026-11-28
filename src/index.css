@@ -124,6 +124,17 @@
     letter-spacing: 0;
 }
 
+@utility text-chapter {
+    font-family: var(--font-display);
+    font-size: 6rem;          /* 96px no mobile */
+    @variant md {
+        font-size: 9rem;      /* 144px a partir de md */
+    }
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
 @utility text-headline {
     font-family: var(--font-sans);
     font-size: 3rem;          /* 48px */

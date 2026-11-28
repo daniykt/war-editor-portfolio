@@ -54,7 +54,7 @@ export function ChapterTitle({ number, eyebrow, title, id, className }: ChapterT
           {eyebrow}
         </m.p>
 
-        <h2 id={headingId} className="text-headline text-primary">
+        <h2 id={headingId} className="text-headline text-balance text-primary">
           <span className="sr-only">{title}</span>
           <m.span aria-hidden="true" variants={words}>
             {title.split(' ').map((word, i) => (

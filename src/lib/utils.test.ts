@@ -47,4 +47,8 @@ describe('cn', () => {
     expect(cn('text-subtitle text-text')).toBe('text-subtitle text-text')
     expect(cn('text-body', 'text-subtitle')).toBe('text-subtitle')
   })
+
+  it('mantém text-quote junto com a cor do texto', () => {
+    expect(cn('text-quote text-text')).toBe('text-quote text-text')
+  })
 })

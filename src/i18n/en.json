@@ -42,6 +42,24 @@
   },
   "sections": {
     "talkingHead": { "title": "The work should explain the quality." },
-    "motion": { "title": "A different side of the work." }
+    "motion": { "title": "A different side of the work." },
+    "feedback": {
+      "eyebrow": "CLIENT FEEDBACK",
+      "title": "Good work is remembered. Reliable work is recommended."
+    }
+  },
+  "testimonials": {
+    "unit": "subscribers",
+    "quoteLang": "en",
+    "eliel": {
+      "quote": "“He is very committed to work demands, quick to understand exactly what I need, and able to translate that perfectly into the editing process. If I had to highlight one quality, I’d say punctuality.”",
+      "recommendation": "I strongly recommend him.",
+      "subscribers": "196K"
+    },
+    "edson": {
+      "quote": "“His edits are incredibly engaging and dynamic. They significantly boosted my video retention and caused my views to skyrocket. The audience absolutely loved it.”",
+      "recommendation": "I highly recommend him to everyone.",
+      "subscribers": "40.2K"
+    }
   }
 }

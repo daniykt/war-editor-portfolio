@@ -3,7 +3,7 @@
 export default {
   extend: {
     classGroups: {
-      typography: [{ text: ['display', 'chapter', 'index', 'index-sm', 'headline', 'body', 'subtitle', 'caption'] }],
+      typography: [{ text: ['display', 'chapter', 'index', 'index-sm', 'headline', 'body', 'subtitle', 'quote', 'caption'] }],
       'typography-label': [{ text: ['label'] }],
     },
     conflictingClassGroups: {

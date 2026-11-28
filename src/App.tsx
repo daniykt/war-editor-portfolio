@@ -1,5 +1,6 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'                    
 import { Hero } from '@/components/hero/Hero'
+import { VideoSection } from '@/components/video/VideoSection'
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <LazyMotion features={domAnimation} strict>
         <main>
           <Hero />
+          <VideoSection id="work" number={1} category="talking-head" titleKey="sections.talkingHead.title" />
         </main>
       </LazyMotion>
     </MotionConfig>                                             

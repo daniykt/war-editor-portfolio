@@ -9,6 +9,7 @@ function App() {
         <main>
           <Hero />
           <VideoSection id="work" number={1} category="talking-head" titleKey="sections.talkingHead.title" />
+          <VideoSection id="motion" number={2} category="motion" titleKey="sections.motion.title" />
         </main>
       </LazyMotion>
     </MotionConfig>                                             

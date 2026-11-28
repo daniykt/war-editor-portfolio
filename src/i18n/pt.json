@@ -41,6 +41,7 @@
     }
   },
   "sections": {
-    "talkingHead": { "title": "O trabalho deve explicar a qualidade." }
+    "talkingHead": { "title": "O trabalho deve explicar a qualidade." },
+    "motion": { "title": "Um outro lado do trabalho." }
   }
 }

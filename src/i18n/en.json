@@ -41,6 +41,7 @@
     }
   },
   "sections": {
-    "talkingHead": { "title": "The work should explain the quality." }
+    "talkingHead": { "title": "The work should explain the quality." },
+    "motion": { "title": "A different side of the work." }
   }
 }

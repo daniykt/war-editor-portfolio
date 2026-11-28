@@ -47,8 +47,8 @@ export function VideoCard({ video, number, title, label, priority = false, class
             <span aria-hidden="true" className="absolute inset-x-0 top-0 bottom-13 flex items-center justify-center">
               <span
                 className={cn(
-                  'font-display leading-none text-primary opacity-12',
-                  isPortrait ? 'text-[5rem]' : 'text-[7.5rem]',
+                  'font-display text-primary opacity-12',
+                  isPortrait ? 'text-[5rem]/none' : 'text-[7.5rem]/none',
                   status === 'loading' && 'motion-safe:animate-cartela',
                 )}
               >

@@ -37,19 +37,19 @@ export function ChapterTitle({ number, eyebrow, title, id, className }: ChapterT
 
   return (
     <m.div
-      className={cn('flex flex-col gap-4 md:flex-row md:items-end md:gap-8', className)}
+      className={cn('flex flex-col gap-2 md:flex-row md:items-start', className)}
       variants={sequence}
       initial={reduceMotion ? false : 'hidden'}
       whileInView="visible"
       viewport={{ once: true, amount: 0.6 }}
     >
       {number !== undefined && (
-        <m.span aria-hidden="true" variants={piece} className="text-chapter text-primary/40">
+        <m.span aria-hidden="true" variants={piece} className="text-chapter text-primary/40 md:w-45 md:shrink-0">
           {String(number).padStart(2, '0')}
         </m.span>
       )}
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 md:gap-4 md:pt-4">
         <m.p variants={piece} className="text-label text-primary">
           {eyebrow}
         </m.p>

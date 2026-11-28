@@ -42,4 +42,9 @@ describe('cn', () => {
     expect(cn('text-body', 'text-label')).toBe('text-label')
     expect(cn('text-label', 'text-caption')).toBe('text-caption')
   })
+
+  it('mantém text-subtitle junto com a cor do texto', () => {
+    expect(cn('text-subtitle text-text')).toBe('text-subtitle text-text')
+    expect(cn('text-body', 'text-subtitle')).toBe('text-subtitle')
+  })
 })

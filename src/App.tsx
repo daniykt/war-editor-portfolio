@@ -1,5 +1,6 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import { About } from '@/components/about/About'
+import { Contact } from '@/components/contact/Contact'
 import { ClientFeedback } from '@/components/feedback/ClientFeedback'
 import { Hero } from '@/components/hero/Hero'
 import { VideoSection } from '@/components/video/VideoSection'
@@ -14,6 +15,7 @@ function App() {
           <VideoSection id="motion" number={2} category="motion" titleKey="sections.motion.title" />
           <ClientFeedback />
           <About />
+          <Contact />
         </main>
       </LazyMotion>
     </MotionConfig>                                             

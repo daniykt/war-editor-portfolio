@@ -1,6 +1,6 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Nav } from '@/components/layout/Nav'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import type { Language } from '@/i18n/types'
@@ -65,5 +65,39 @@ describe('Nav: troca de idioma', () => {
     expect(document.documentElement.lang).toBe('pt-BR')
     expect(localStorage.getItem('war-language')).toBe('pt')
     expect(getToggle('Idioma').pt).toHaveAttribute('aria-pressed', 'true')
+  })
+})
+
+describe('Nav: barra flutuante', () => {
+  const original = window.IntersectionObserver
+  afterEach(() => vi.stubGlobal('IntersectionObserver', original))
+
+  it('some no mobile enquanto o Contact está na tela', () => {
+    // Mock local: o teste decide quando a seção "entra na tela"
+    let notify: (isIntersecting: boolean) => void = () => {}
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          notify = (isIntersecting) =>
+            callback([{ isIntersecting } as IntersectionObserverEntry], this as unknown as IntersectionObserver)
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    render(
+      <LanguageProvider>
+        <Nav />
+        <section id="contact" />
+      </LanguageProvider>,
+    )
+    const bar = screen.getByRole('list')
+
+    act(() => notify(true))
+    expect(bar).toHaveClass('max-lg:invisible')
+
+    act(() => notify(false))
+    expect(bar).not.toHaveClass('max-lg:invisible')
   })
 })

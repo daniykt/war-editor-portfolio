@@ -6,7 +6,7 @@
     "work": "Work",
     "about": "About",
     "contact": "Contact",
-    "letsTalk": "Let's talk",
+    "letsTalk": "Let’s talk",
     "language": "Language"
   },
   "hero": {
@@ -14,8 +14,8 @@
     "eyebrowShort": "VIDEO EDITOR",
     "hook": "Your message deserves an edit people actually watch",
     "hookHighlight": "watch",
-    "support": "Video editing built around story, pacing and retention. From the first cut to the final delivery, with an editor's eye.",
-    "cta": "Let's talk",
+    "support": "Video editing built around story, pacing and retention. From the first cut to the final delivery, with an editor’s eye.",
+    "cta": "Let’s talk",
     "videoTitle": "Showreel 2026"
   },
   "modal": {
@@ -50,7 +50,21 @@
     "about": {
       "eyebrow": "ABOUT",
       "title": "I’m Felipe Guerra."
+    },
+    "contact": {
+      "eyebrow": "CONTACT",
+      "title": "Let’s make your next video worth watching."
     }
+  },
+  "contact": {
+    "support": "Tell me about your channel. I reply within 48h.",
+    "cta": "Let’s talk",
+    "elsewhere": "OR FIND ME ON",
+    "newTab": "(opens in a new tab)",
+    "copy": "Copy",
+    "copyLabel": "Copy Discord username",
+    "copied": "Copied",
+    "copyError": "Couldn’t copy. Select the username."
   },
   "about": {
     "lead": "“War” is simply the English translation of my last name.",

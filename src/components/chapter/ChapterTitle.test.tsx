@@ -37,4 +37,14 @@ describe('ChapterTitle', () => {
     renderTitle()
     expect(screen.getByRole('heading', { level: 2 }).id).not.toBe('')
   })
+
+  it('afasta o texto do topo quando há número', () => {
+    renderTitle({ number: 1 })
+    expect(screen.getByText('TALKING-HEAD').parentElement).toHaveClass('md:pt-4')
+  })
+
+  it('não afasta o texto do topo sem número', () => {
+    renderTitle()
+    expect(screen.getByText('TALKING-HEAD').parentElement).not.toHaveClass('md:pt-4')
+  })
 })

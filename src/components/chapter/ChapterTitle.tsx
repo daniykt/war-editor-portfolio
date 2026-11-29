@@ -49,7 +49,7 @@ export function ChapterTitle({ number, eyebrow, title, id, className }: ChapterT
         </m.span>
       )}
 
-      <div className="flex flex-col gap-3 md:gap-4 md:pt-4">
+      <div className={cn('flex flex-col gap-3 md:gap-4', number !== undefined && 'md:pt-4')}>
         <m.p variants={piece} className="text-label text-primary">
           {eyebrow}
         </m.p>

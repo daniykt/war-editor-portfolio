@@ -51,4 +51,9 @@ describe('cn', () => {
   it('mantém text-quote junto com a cor do texto', () => {
     expect(cn('text-quote text-text')).toBe('text-quote text-text')
   })
+
+  it('mantém text-lead junto com a cor do texto', () => {
+    expect(cn('text-lead text-text')).toBe('text-lead text-text')
+    expect(cn('text-body', 'text-lead')).toBe('text-lead')
+  })
 })

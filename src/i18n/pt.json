@@ -46,7 +46,20 @@
     "feedback": {
       "eyebrow": "DEPOIMENTOS",
       "title": "Bom trabalho é lembrado. Trabalho confiável é indicado."
+    },
+    "about": {
+      "eyebrow": "SOBRE",
+      "title": "Eu sou o Felipe Guerra."
     }
+  },
+  "about": {
+    "lead": "“War” é simplesmente a tradução em inglês do meu sobrenome.",
+    "bodyStart": "Edito conteúdo educacional e talking head com Premiere Pro, After Effects e um ",
+    "bodyHighlight": "processo atento aos detalhes",
+    "bodyEnd": ", ajudando criadores a se comunicar com mais clareza, energia e consistência.",
+    "role": "Editor de vídeo",
+    "photoAlt": "Felipe Guerra, editor de vídeo",
+    "toolsLabel": "Ferramentas e habilidades de edição"
   },
   "testimonials": {
     "unit": "inscritos",

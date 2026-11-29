@@ -5,8 +5,11 @@ import { ClientFeedback } from '@/components/feedback/ClientFeedback'
 import { Hero } from '@/components/hero/Hero'
 import { Footer } from '@/components/layout/Footer'
 import { VideoSection } from '@/components/video/VideoSection'
+import { useScrollToHash } from '@/hooks/useScrollToHash'
 
 function App() {
+  useScrollToHash()
+
   return (
     <MotionConfig reducedMotion="user">                         
       <LazyMotion features={domAnimation} strict>

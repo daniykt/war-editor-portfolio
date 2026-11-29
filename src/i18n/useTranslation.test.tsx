@@ -15,7 +15,7 @@ describe('useTranslation', () => {
     const { result } = renderHook(() => useTranslation(), { wrapper })
 
     act(() => result.current.setLanguage('en'))
-    expect(result.current.t('hero.cta')).toBe("Let's talk")
+    expect(result.current.t('hero.cta')).toBe('Let’s talk')
 
     act(() => result.current.setLanguage('pt'))
     expect(result.current.t('hero.cta')).toBe('Vamos conversar')

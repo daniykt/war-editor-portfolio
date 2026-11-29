@@ -1,0 +1,52 @@
+import { ArrowUpRight, Mail } from 'lucide-react'
+import { ChapterTitle } from '@/components/chapter/ChapterTitle'
+import { CONTACT } from '@/data/contact'
+import { useTranslation } from '@/i18n/useTranslation'
+import { CopyButton } from './CopyButton'
+
+export function Contact() {
+  const { t } = useTranslation()
+
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="container-page pt-24 md:pt-40">
+      <ChapterTitle
+        id="contact-title"
+        eyebrow={t('sections.contact.eyebrow')}
+        title={t('sections.contact.title')}
+        className="max-w-225"
+      />
+
+      <p className="mt-6 text-body text-text md:mt-12">{t('contact.support')}</p>
+
+      <a
+        href={`mailto:${CONTACT.email}`}
+        className="mt-8 flex h-14 w-full items-center justify-center gap-2 bg-accent px-10 text-label text-bg md:w-fit"
+      >
+        {t('contact.cta')}
+        <Mail aria-hidden="true" className="size-4" />
+      </a>
+
+      <p className="mt-12 text-label text-primary/60 md:mt-14">{t('contact.elsewhere')}</p>
+      <ul className="mt-4 flex flex-col gap-2.5 text-body text-text lg:gap-0">
+        <li className="flex">
+          <a
+            href={CONTACT.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 lg:min-h-10"
+          >
+            <span>Instagram</span>
+            <span>@{CONTACT.instagram.handle}</span>
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+            <span className="sr-only">{t('contact.newTab')}</span>
+          </a>
+        </li>
+        <li className="flex min-h-11 flex-wrap items-center gap-x-2 lg:min-h-10">
+          <span>Discord</span>
+          <span className="select-all">{CONTACT.discord}</span>
+          <CopyButton value={CONTACT.discord} className="ml-auto lg:ml-2" />
+        </li>
+      </ul>
+    </section>
+  )
+}

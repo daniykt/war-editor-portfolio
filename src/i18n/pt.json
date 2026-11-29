@@ -50,7 +50,21 @@
     "about": {
       "eyebrow": "SOBRE",
       "title": "Eu sou o Felipe Guerra."
+    },
+    "contact": {
+      "eyebrow": "CONTATO",
+      "title": "Vamos fazer seu próximo vídeo valer cada segundo."
     }
+  },
+  "contact": {
+    "support": "Me conta sobre o seu canal. Respondo em até 48h.",
+    "cta": "Vamos conversar",
+    "elsewhere": "OU ME ENCONTRE NO",
+    "newTab": "(abre em nova aba)",
+    "copy": "Copiar",
+    "copyLabel": "Copiar usuário do Discord",
+    "copied": "Copiado",
+    "copyError": "Não deu para copiar. Selecione o usuário."
   },
   "about": {
     "lead": "“War” é simplesmente a tradução em inglês do meu sobrenome.",

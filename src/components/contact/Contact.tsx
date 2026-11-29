@@ -38,7 +38,7 @@ export function Contact() {
             <span>Instagram</span>
             <span>@{CONTACT.instagram.handle}</span>
             <ArrowUpRight aria-hidden="true" className="size-4" />
-            <span className="sr-only">{t('contact.newTab')}</span>
+            <span className="sr-only">{t('common.newTab')}</span>
           </a>
         </li>
         <li className="flex min-h-11 flex-wrap items-center gap-x-2 lg:min-h-10">

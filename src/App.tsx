@@ -3,6 +3,7 @@ import { About } from '@/components/about/About'
 import { Contact } from '@/components/contact/Contact'
 import { ClientFeedback } from '@/components/feedback/ClientFeedback'
 import { Hero } from '@/components/hero/Hero'
+import { Footer } from '@/components/layout/Footer'
 import { VideoSection } from '@/components/video/VideoSection'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <About />
           <Contact />
         </main>
+        <Footer />
       </LazyMotion>
     </MotionConfig>                                             
   )

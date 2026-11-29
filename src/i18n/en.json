@@ -1,4 +1,7 @@
 {
+  "common": {
+    "newTab": "(opens in a new tab)"
+  },
   "nav": {
     "home": "War Editor — home",
     "logoAlt": "War Editor",
@@ -60,7 +63,6 @@
     "support": "Tell me about your channel. I reply within 48h.",
     "cta": "Let’s talk",
     "elsewhere": "OR FIND ME ON",
-    "newTab": "(opens in a new tab)",
     "copy": "Copy",
     "copyLabel": "Copy Discord username",
     "copied": "Copied",

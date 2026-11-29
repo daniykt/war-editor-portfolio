@@ -1,0 +1,59 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { LazyMotion, domAnimation } from 'motion/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { Footer } from '@/components/layout/Footer'
+import { LanguageProvider } from '@/i18n/LanguageProvider'
+import type { Language } from '@/i18n/types'
+
+// Mesmo provider do app (LazyMotion strict), como em Contact.test.tsx
+function renderFooter(language: Language = 'en') {
+  localStorage.setItem('war-language', language)
+  return render(
+    <LazyMotion features={domAnimation} strict>
+      <LanguageProvider>
+        <Footer />
+      </LanguageProvider>
+    </LazyMotion>,
+  )
+}
+
+describe('Footer', () => {
+  beforeEach(() => localStorage.clear())
+  afterEach(() => vi.useRealTimers())
+
+  it('mostra a marca e o copyright com o ano atual', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2030-06-15'))
+    renderFooter()
+
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByText('War Editor')).toBeInTheDocument()
+    expect(within(footer).getByText('© 2030 Felipe Guerra')).toBeInTheDocument()
+  })
+
+  it('o YouTube abre em nova aba e avisa isso no nome acessível', () => {
+    renderFooter()
+    const link = screen.getByRole('link', { name: /youtube/i })
+    expect(link).toHaveAttribute('href', 'https://www.youtube.com/@War.Editor')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(link).toHaveAccessibleName(expect.stringContaining('(opens in a new tab)'))
+  })
+
+  it('troca o idioma e atualiza o aria-pressed dos dois botões', async () => {
+    const user = userEvent.setup()
+    renderFooter('pt')
+    const group = () => screen.getByRole('group', { name: /Idioma|Language/ })
+    const button = (name: string) => within(group()).getByRole('button', { name })
+
+    await user.click(button('EN'))
+    expect(button('EN')).toHaveAttribute('aria-pressed', 'true')
+    expect(button('PT')).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(button('PT'))
+    expect(button('PT')).toHaveAttribute('aria-pressed', 'true')
+    expect(button('EN')).toHaveAttribute('aria-pressed', 'false')
+  })
+})

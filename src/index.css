@@ -115,6 +115,11 @@
       scroll-padding-bottom: calc(6.75rem + env(safe-area-inset-bottom));
       }
     }
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
     :focus-visible {                                     
     @apply outline-2 outline-offset-4 outline-ring;    
     } 

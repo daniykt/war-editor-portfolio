@@ -3,6 +3,7 @@ import { useSectionVisible } from '@/hooks/useSectionVisible'
 import { cn } from '@/lib/utils'
 import type { TranslationKey } from '@/i18n/types'
 import { useTranslation } from '@/i18n/useTranslation'
+import { LanguageToggle } from './LanguageToggle'
 
 type NavLink = {
   labelKey: TranslationKey
@@ -17,7 +18,7 @@ const links: NavLink[] = [
 ]
 
 export function Nav() {
-  const { t, language, setLanguage } = useTranslation()
+  const { t } = useTranslation()
   const contactVisible = useSectionVisible('contact')
 
   return (
@@ -55,25 +56,7 @@ export function Nav() {
           ))}
         </ul>
 
-        <div role="group" aria-label={t('nav.language')} className="flex items-center gap-1 text-label text-primary">
-          <button
-            type="button"
-            aria-pressed={language === 'pt'}
-            onClick={() => setLanguage('pt')}
-            className="h-11 min-w-11 opacity-60 aria-pressed:underline aria-pressed:underline-offset-4 aria-pressed:opacity-100"
-          >
-            PT
-          </button>
-          <span aria-hidden="true">|</span>
-          <button
-            type="button"
-            aria-pressed={language === 'en'}
-            onClick={() => setLanguage('en')}
-            className="h-11 min-w-11 opacity-60 aria-pressed:underline aria-pressed:underline-offset-4 aria-pressed:opacity-100"
-          >
-            EN
-          </button>
-        </div>
+        <LanguageToggle />
       </nav>
     </header>
   )

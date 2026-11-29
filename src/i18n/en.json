@@ -46,7 +46,20 @@
     "feedback": {
       "eyebrow": "CLIENT FEEDBACK",
       "title": "Good work is remembered. Reliable work is recommended."
+    },
+    "about": {
+      "eyebrow": "ABOUT",
+      "title": "I’m Felipe Guerra."
     }
+  },
+  "about": {
+    "lead": "“War” is simply the English translation of my last name.",
+    "bodyStart": "I edit educational and talking-head content using Premiere Pro, After Effects and a ",
+    "bodyHighlight": "detail-first workflow",
+    "bodyEnd": " — helping creators communicate with more clarity, energy and consistency.",
+    "role": "Video editor",
+    "photoAlt": "Felipe Guerra, video editor",
+    "toolsLabel": "Editing tools and skills"
   },
   "testimonials": {
     "unit": "subscribers",

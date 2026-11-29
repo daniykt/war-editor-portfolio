@@ -1,0 +1,45 @@
+import felipe from '@/assets/about/felipe.webp'
+import { ChapterTitle } from '@/components/chapter/ChapterTitle'
+import { LowerThird } from '@/components/lower-third/LowerThird'
+import { TOOLS } from '@/data/tools'
+import { useTranslation } from '@/i18n/useTranslation'
+import { PortraitStage } from './PortraitStage'
+
+export function About() {
+  const { t } = useTranslation()
+
+  return (
+    <section id="about" aria-labelledby="about-title" className="container-page pt-24 md:pt-40">
+      <ChapterTitle
+        number={4}
+        id="about-title"
+        eyebrow={t('sections.about.eyebrow')}
+        title={t('sections.about.title')}
+      />
+
+      <div className="mt-8 grid gap-8 md:mt-18 lg:grid-cols-12 lg:gap-6">
+        <div className="w-full max-w-lg lg:col-span-5 lg:max-w-none">
+          <PortraitStage photo={felipe} alt={t('about.photoAlt')}>
+            <LowerThird overPhoto name="Felipe Guerra" detail={`${t('about.role')} · War Editor`} />
+          </PortraitStage>
+        </div>
+
+        <div className="lg:col-span-6 lg:col-start-7">
+          <p className="text-lead text-balance text-text">{t('about.lead')}</p>
+          <p className="mt-4 text-body text-pretty text-text/80">
+            {t('about.bodyStart')}
+            <span className="text-accent">{t('about.bodyHighlight')}</span>
+            {t('about.bodyEnd')}
+          </p>
+          <ul aria-label={t('about.toolsLabel')} className="mt-8 flex flex-wrap gap-3">
+            {TOOLS.map((tool) => (
+              <li key={tool} className="flex h-9 items-center border border-primary/60 px-4 text-label text-primary">
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}

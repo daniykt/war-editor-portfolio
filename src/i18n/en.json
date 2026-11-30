@@ -61,7 +61,12 @@
   },
   "contact": {
     "support": "Tell me about your channel. I reply within 48h.",
-    "cta": "Let’s talk",
+    "openApp": "Open in e-mail app",
+    "email": {
+      "copy": "Copy e-mail",
+      "copied": "E-mail copied",
+      "copyError": "Couldn’t copy. Select the e-mail above."
+    },
     "elsewhere": "OR FIND ME ON",
     "copy": "Copy",
     "copyLabel": "Copy Discord username",

@@ -61,7 +61,12 @@
   },
   "contact": {
     "support": "Me conta sobre o seu canal. Respondo em até 48h.",
-    "cta": "Vamos conversar",
+    "openApp": "Abrir no app de e-mail",
+    "email": {
+      "copy": "Copiar e-mail",
+      "copied": "E-mail copiado",
+      "copyError": "Não deu para copiar. Selecione o e-mail acima."
+    },
     "elsewhere": "OU ME ENCONTRE NO",
     "copy": "Copiar",
     "copyLabel": "Copiar usuário do Discord",

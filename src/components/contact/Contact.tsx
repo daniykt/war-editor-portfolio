@@ -27,15 +27,16 @@ export function Contact() {
       </a>
 
       <p className="mt-12 text-label text-primary/60 md:mt-14">{t('contact.elsewhere')}</p>
-      <ul className="mt-4 flex flex-col gap-2.5 text-body text-text lg:gap-0">
-        <li className="flex">
+      <ul className="mt-4 flex flex-col gap-3 text-body text-text">
+        <li className="flex items-center gap-4">
+          <span aria-hidden="true">Instagram</span>
           <a
             href={CONTACT.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 lg:min-h-10"
+            className="inline-flex min-h-11 items-center gap-2 border border-primary/60 px-4 text-primary hover:bg-primary hover:text-bg"
           >
-            <span>Instagram</span>
+            <span className="sr-only">Instagram</span>
             <span>@{CONTACT.instagram.handle}</span>
             <ArrowUpRight aria-hidden="true" className="size-4" />
             <span className="sr-only">{t('common.newTab')}</span>

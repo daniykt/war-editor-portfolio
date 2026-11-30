@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LazyMotion, domAnimation } from 'motion/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -19,6 +19,9 @@ function renderContact(language: Language = 'en') {
   )
 }
 
+// A seção tem duas regiões "status" (e-mail e Discord): esta é a do Discord
+const discordStatus = () => within(screen.getByText('war.editor').closest('li')!).getByRole('status')
+
 describe('Contact', () => {
   beforeEach(() => localStorage.clear())
   afterEach(() => {
@@ -33,12 +36,44 @@ describe('Contact', () => {
     expect(screen.getByRole('region', { name: 'Let’s make your next video worth watching.' })).toBe(section)
   })
 
-  it('o CTA abre o e-mail', () => {
+  it('mostra o e-mail e um link para abrir no app', () => {
     renderContact()
-    expect(screen.getByRole('link', { name: 'Let’s talk' })).toHaveAttribute(
+    expect(screen.getByText('guerra.na.edicao@gmail.com')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open in e-mail app' })).toHaveAttribute(
       'href',
       'mailto:guerra.na.edicao@gmail.com',
     )
+  })
+
+  it('copia o e-mail, anuncia e volta ao normal depois de 2 segundos', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderContact()
+    const button = screen.getByRole('button', { name: 'Copy e-mail' })
+
+    await user.click(button)
+
+    // A cópia é assíncrona: espera o texto do botão mudar
+    expect(await screen.findByRole('button', { name: 'E-mail copied' })).toBe(button)
+    await expect(navigator.clipboard.readText()).resolves.toBe('guerra.na.edicao@gmail.com')
+    expect(button.nextElementSibling).toHaveTextContent('E-mail copied')
+
+    act(() => vi.advanceTimersByTime(2000))
+
+    expect(button).toHaveAccessibleName('Copy e-mail')
+    expect(button.nextElementSibling).toBeEmptyDOMElement()
+  })
+
+  it('avisa para selecionar o e-mail quando não consegue copiar', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('negado'))
+    renderContact()
+    const button = screen.getByRole('button', { name: 'Copy e-mail' })
+
+    await user.click(button)
+
+    expect(button.nextElementSibling).toHaveAttribute('role', 'status')
+    expect(button.nextElementSibling).toHaveTextContent('Couldn’t copy. Select the e-mail above.')
   })
 
   it('o Instagram abre em nova aba e avisa isso no nome acessível', () => {
@@ -61,7 +96,7 @@ describe('Contact', () => {
     await user.click(screen.getByRole('button', { name: 'Copy Discord username' }))
 
     await expect(navigator.clipboard.readText()).resolves.toBe('war.editor')
-    expect(screen.getByRole('status')).toHaveTextContent('Copied')
+    expect(discordStatus()).toHaveTextContent('Copied')
   })
 
   it('volta a mostrar "Copy" depois de 2 segundos', async () => {
@@ -76,7 +111,7 @@ describe('Contact', () => {
     act(() => vi.advanceTimersByTime(2000))
 
     expect(screen.getByRole('button', { name: 'Copy Discord username' })).toHaveTextContent('Copy')
-    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(discordStatus()).toBeEmptyDOMElement()
   })
 
   it('mostra o erro quando não consegue copiar', async () => {
@@ -86,6 +121,6 @@ describe('Contact', () => {
 
     await user.click(screen.getByRole('button', { name: 'Copy Discord username' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Couldn’t copy. Select the username.')
+    expect(discordStatus()).toHaveTextContent('Couldn’t copy. Select the username.')
   })
 })

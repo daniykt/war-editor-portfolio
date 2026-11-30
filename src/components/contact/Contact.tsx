@@ -1,8 +1,9 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { ChapterTitle } from '@/components/chapter/ChapterTitle'
 import { CONTACT } from '@/data/contact'
 import { useTranslation } from '@/i18n/useTranslation'
 import { CopyButton } from './CopyButton'
+import { CopyEmailButton } from './CopyEmailButton'
 
 export function Contact() {
   const { t } = useTranslation()
@@ -18,15 +19,16 @@ export function Contact() {
 
       <p className="mt-6 text-body text-text md:mt-12">{t('contact.support')}</p>
 
+      <p className="mt-8 text-body wrap-anywhere text-primary select-all">{CONTACT.email}</p>
+      <CopyEmailButton email={CONTACT.email} />
       <a
         href={`mailto:${CONTACT.email}`}
-        className="mt-8 flex h-14 w-full items-center justify-center gap-2 bg-accent px-10 text-label text-bg md:w-fit"
+        className="mt-2 flex min-h-11 w-fit items-center text-caption text-primary underline underline-offset-4 hover:text-accent"
       >
-        {t('contact.cta')}
-        <Mail aria-hidden="true" className="size-4" />
+        {t('contact.openApp')}
       </a>
 
-      <p className="mt-12 text-label text-primary/60 md:mt-14">{t('contact.elsewhere')}</p>
+      <p className="mt-10 text-label text-primary/60">{t('contact.elsewhere')}</p>
       <ul className="mt-4 flex flex-col gap-3 text-body text-text">
         <li className="flex items-center gap-4">
           <span aria-hidden="true">Instagram</span>

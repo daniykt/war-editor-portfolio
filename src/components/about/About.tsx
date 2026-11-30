@@ -4,6 +4,7 @@ import { LowerThird } from '@/components/lower-third/LowerThird'
 import { TOOLS } from '@/data/tools'
 import { useTranslation } from '@/i18n/useTranslation'
 import { PortraitStage } from './PortraitStage'
+import { TiltCard } from './TiltCard'
 
 export function About() {
   const { t } = useTranslation()
@@ -19,9 +20,11 @@ export function About() {
 
       <div className="mt-8 grid gap-8 md:mt-18 lg:grid-cols-12 lg:gap-6">
         <div className="w-full max-w-lg lg:col-span-5 lg:max-w-none">
-          <PortraitStage photo={felipe} alt={t('about.photoAlt')}>
-            <LowerThird overPhoto name="Felipe Guerra" detail={`${t('about.role')} · War Editor`} />
-          </PortraitStage>
+          <TiltCard>
+            <PortraitStage photo={felipe} alt={t('about.photoAlt')}>
+              <LowerThird overPhoto name="Felipe Guerra" detail={`${t('about.role')} · War Editor`} />
+            </PortraitStage>
+          </TiltCard>
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7 lg:self-center">

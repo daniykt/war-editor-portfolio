@@ -42,6 +42,16 @@ describe('Footer', () => {
     expect(link).toHaveAccessibleName(expect.stringContaining('(opens in a new tab)'))
   })
 
+  it('credita quem desenvolveu o site com link para o GitHub', () => {
+    renderFooter('pt')
+    const link = screen.getByRole('link', { name: /daniykt/ })
+    expect(link).toHaveAttribute('href', 'https://github.com/daniykt')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(link).toHaveAccessibleName(expect.stringContaining('(abre em nova aba)'))
+    expect(link.closest('p')).toHaveTextContent('Feito por daniykt')
+  })
+
   it('troca o idioma e atualiza o aria-pressed dos dois botões', async () => {
     const user = userEvent.setup()
     renderFooter('pt')

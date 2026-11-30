@@ -48,6 +48,10 @@ describe('Contact', () => {
     expect(link).toHaveAttribute('target', '_blank')
     expect(link.getAttribute('rel')).toContain('noopener')
     expect(link).toHaveAccessibleName(expect.stringContaining('(opens in a new tab)'))
+
+    // O nome começa pela rede; o "Instagram" visível fica fora do link e fora da leitura
+    expect(link).toHaveAccessibleName(expect.stringMatching(/^Instagram\s*@war\.editor/))
+    expect(screen.getByText('Instagram', { selector: '[aria-hidden="true"]' })).toBeInTheDocument()
   })
 
   it('copia o usuário do Discord e anuncia "Copied"', async () => {

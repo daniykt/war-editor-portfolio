@@ -13,25 +13,28 @@ export type Video = {
 
 // TODO: títulos reais do Felipe (hoje provisórios no i18n)
 export const videos: readonly Video[] = [
-  { id: 'r_uNT8lOPr0', titleKey: 'videos.th1.title', category: 'talking-head', format: 'landscape' },
+  { id: 'SmUtlii7iT8', titleKey: 'videos.th1.title', category: 'talking-head', format: 'portrait' },
   { id: 'qqqibaB-rbk', titleKey: 'videos.th2.title', category: 'talking-head', format: 'landscape' },
   { id: 'uDB9e9qUeH4', titleKey: 'videos.th3.title', category: 'talking-head', format: 'landscape' },
   { id: 'ApgRVtDgl7M', titleKey: 'videos.th4.title', category: 'talking-head', format: 'landscape' },
-  { id: 'scu7YDEU5kc', titleKey: 'videos.mo1.title', category: 'motion', format: 'landscape' },
-  { id: 'ZZe3TkmJmP8', titleKey: 'videos.mo2.title', category: 'motion', format: 'landscape' },
-  { id: 'SmUtlii7iT8', titleKey: 'videos.mo3.title', category: 'motion', format: 'portrait' },
-  { id: 'g7SNBUlZRZQ', titleKey: 'videos.mo4.title', category: 'motion', format: 'portrait' },
+  { id: 'g7SNBUlZRZQ', titleKey: 'videos.mo1.title', category: 'motion', format: 'portrait' },
+  { id: 'scu7YDEU5kc', titleKey: 'videos.mo2.title', category: 'motion', format: 'landscape' },
+  { id: 'tfsiIacPvfI', titleKey: 'videos.mo3.title', category: 'motion', format: 'landscape' },
+  { id: 'ZZe3TkmJmP8', titleKey: 'videos.mo4.title', category: 'motion', format: 'landscape' },
 ]
 
 // Fica fora da lista: não pertence a nenhuma seção e é sempre o 00
 export const SHOWREEL = {
-  id: 'tfsiIacPvfI',
+  id: 'r_uNT8lOPr0',
   titleKey: 'hero.videoTitle',
   format: 'landscape',
 } satisfies Omit<Video, 'category'>
 
-export function getThumbnail({ id, format, thumbnail }: Pick<Video, 'id' | 'format' | 'thumbnail'>) {
-  if (thumbnail) return thumbnail
-  const file = format === 'portrait' ? 'oardefault' : 'hqdefault'
-  return `https://i.ytimg.com/vi/${id}/${file}.jpg`
+// Capas em ordem de preferência: o card tenta a primeira e cai para a próxima se ela não existir
+export function getThumbnails({ id, format, thumbnail }: Pick<Video, 'id' | 'format' | 'thumbnail'>): readonly string[] {
+  if (thumbnail) return [thumbnail]
+  const base = `https://i.ytimg.com/vi/${id}`
+  if (format === 'portrait') return [`${base}/oardefault.jpg`]
+  // maxresdefault (1280x720) não existe em todo vídeo; hqdefault (480x360) sempre existe
+  return [`${base}/maxresdefault.jpg`, `${base}/hqdefault.jpg`]
 }

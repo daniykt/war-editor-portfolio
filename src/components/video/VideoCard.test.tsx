@@ -19,8 +19,9 @@ function renderCard(props: Partial<ComponentProps<typeof VideoCard>> = {}) {
     </LanguageProvider>,
   )
   // alt="" tira a imagem da árvore de acessibilidade, então buscamos pelo seletor
-  const img = container.querySelector('img') as HTMLImageElement
-  return { img }
+  // função: o card troca o elemento <img> quando tenta outra capa
+  const getImg = () => container.querySelector('img') as HTMLImageElement
+  return { img: getImg(), getImg }
 }
 
 describe('VideoCard', () => {
@@ -46,9 +47,22 @@ describe('VideoCard', () => {
     expect(img).toHaveClass('opacity-0')
   })
 
-  it('mantém a cartela parada se a imagem falhar', () => {
-    const { img } = renderCard()
-    fireEvent.error(img)
+  it('cai para a hqdefault quando a capa grande não existe (quadro cinza de 120px)', () => {
+    const { img, getImg } = renderCard()
+    expect(img.src).toContain('/maxresdefault.jpg')
+
+    Object.defineProperty(img, 'naturalWidth', { value: 120 })
+    fireEvent.load(img)
+
+    expect(getImg().src).toContain('/hqdefault.jpg')
+    expect(getImg()).toHaveClass('opacity-0') // continua carregando
+  })
+
+  it('mantém a cartela parada se todas as capas falharem', () => {
+    const { img, getImg } = renderCard()
+    fireEvent.error(img) // maxresdefault
+    expect(getImg().src).toContain('/hqdefault.jpg')
+    fireEvent.error(getImg()) // hqdefault
     const [cartela] = screen.getAllByText('01')
     expect(screen.getAllByText('01')).toHaveLength(2)
     expect(cartela).not.toHaveClass('motion-safe:animate-cartela')

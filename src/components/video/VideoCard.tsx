@@ -1,10 +1,13 @@
 import { useCallback, useState } from 'react'
-import { getThumbnail, type Video } from '@/data/videos'
+import { getThumbnails, type Video } from '@/data/videos'
 import { VideoModal } from '@/components/video/VideoModal'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 
 type ImageStatus = 'loading' | 'loaded' | 'error'
+
+// O YouTube responde a uma capa que não existe com um quadro cinza de 120x90
+const PLACEHOLDER_WIDTH = 120
 
 type VideoCardProps = {
   video: Pick<Video, 'id' | 'format' | 'thumbnail'> // serve para os vídeos e para o SHOWREEL
@@ -18,13 +21,33 @@ type VideoCardProps = {
 export function VideoCard({ video, number, title, label, priority = false, className }: VideoCardProps) {
   const { t } = useTranslation()
   const [status, setStatus] = useState<ImageStatus>('loading')
+  const [sourceIndex, setSourceIndex] = useState(0)
+  const sources = getThumbnails(video)
+  const hasFallback = sourceIndex < sources.length - 1
   const isPortrait = video.format === 'portrait'
   const index = String(number).padStart(2, '0')
 
+  // Carregou: se veio o quadro cinza e ainda há outra capa, tenta a próxima
+  const settle = useCallback(
+    (img: HTMLImageElement) => {
+      if (hasFallback && img.naturalWidth === PLACEHOLDER_WIDTH) setSourceIndex(sourceIndex + 1)
+      else setStatus('loaded')
+    },
+    [hasFallback, sourceIndex],
+  )
+
+  const handleError = () => {
+    if (hasFallback) setSourceIndex(sourceIndex + 1)
+    else setStatus('error')
+  }
+
   // Imagem do cache pode terminar de carregar antes do React ligar o onLoad
-  const checkCached = useCallback((img: HTMLImageElement | null) => {
-    if (img?.complete && img.naturalWidth > 0) setStatus('loaded')
-  }, [])
+  const checkCached = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img?.complete && img.naturalWidth > 0) settle(img)
+    },
+    [settle],
+  )
 
   return (
     <VideoModal
@@ -58,14 +81,15 @@ export function VideoCard({ video, number, title, label, priority = false, class
           )}
 
           <img
+            key={sources[sourceIndex]} // elemento novo a cada capa tentada
             ref={checkCached}
-            src={getThumbnail(video)}
+            src={sources[sourceIndex]}
             alt=""
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
-            onLoad={() => setStatus('loaded')}
-            onError={() => setStatus('error')}
+            onLoad={(event) => settle(event.currentTarget)}
+            onError={handleError}
             className={cn('absolute inset-0 size-full object-cover', status !== 'loaded' && 'opacity-0')}
           />
 
@@ -75,13 +99,10 @@ export function VideoCard({ video, number, title, label, priority = false, class
               'absolute inset-x-0.5 bottom-0.5 flex h-13 items-start bg-bg/92 px-3 pt-2.5',
               'transition-[height] duration-200 ease-[steps(4)] motion-reduce:transition-none',
               'group-hover:h-16 group-focus-visible:h-16',
-              isPortrait && 'max-md:px-2.5',
             )}
           >
-            <span className={cn('w-7.5 shrink-0 text-index text-primary/40', isPortrait && 'max-md:text-index-sm')}>
-              {index}
-            </span>
-            <span className={cn('ml-3 flex min-w-0 flex-col', isPortrait && 'max-md:ml-0')}>
+            <span className="w-7.5 shrink-0 text-index text-primary/40">{index}</span>
+            <span className="ml-3 flex min-w-0 flex-col">
               <span className="truncate text-caption text-text">{title}</span>
               <span className="truncate text-label text-primary group-hover:hidden group-focus-visible:hidden">{label}</span>
               <span className="hidden truncate text-label text-accent group-hover:block group-focus-visible:block">

@@ -31,8 +31,8 @@
     "th4": { "title": "Talking-head 04" },
     "mo1": { "title": "Motion 01" },
     "mo2": { "title": "Motion 02" },
-    "mo3": { "title": "Reel 01" },
-    "mo4": { "title": "Reel 02" }
+    "mo3": { "title": "Motion 03" },
+    "mo4": { "title": "Motion 04" }
   },
   "video": {
     "watch": "WATCH ▶",

@@ -1,16 +1,31 @@
 import { describe, expect, it } from 'vitest'
-import { getThumbnail } from './videos'
+import { getThumbnails, SHOWREEL, videos } from './videos'
 
-describe('getThumbnail', () => {
-  it('usa a capa própria quando ela existe', () => {
-    expect(getThumbnail({ id: 'abc', format: 'landscape', thumbnail: '/capa.jpg' })).toBe('/capa.jpg')
+describe('getThumbnails', () => {
+  it('usa só a capa própria quando ela existe', () => {
+    expect(getThumbnails({ id: 'abc', format: 'landscape', thumbnail: '/capa.jpg' })).toEqual(['/capa.jpg'])
   })
 
-  it('usa a capa hqdefault do YouTube no 16:9', () => {
-    expect(getThumbnail({ id: 'abc', format: 'landscape' })).toBe('https://i.ytimg.com/vi/abc/hqdefault.jpg')
+  it('no 16:9 tenta a capa grande e deixa a hqdefault de reserva', () => {
+    expect(getThumbnails({ id: 'abc', format: 'landscape' })).toEqual([
+      'https://i.ytimg.com/vi/abc/maxresdefault.jpg',
+      'https://i.ytimg.com/vi/abc/hqdefault.jpg',
+    ])
   })
 
-  it('usa a capa oardefault do YouTube no reel', () => {
-    expect(getThumbnail({ id: 'abc', format: 'portrait' })).toBe('https://i.ytimg.com/vi/abc/oardefault.jpg')
+  it('usa a capa oardefault no vertical', () => {
+    expect(getThumbnails({ id: 'abc', format: 'portrait' })).toEqual(['https://i.ytimg.com/vi/abc/oardefault.jpg'])
+  })
+})
+
+describe('lista de vídeos', () => {
+  it.each(['talking-head', 'motion'] as const)('%s tem 1 vertical e 3 horizontais (D21)', (category) => {
+    const formats = videos.filter((video) => video.category === category).map((video) => video.format)
+    expect(formats.sort()).toEqual(['landscape', 'landscape', 'landscape', 'portrait'])
+  })
+
+  it('não repete vídeo, nem o do topo', () => {
+    const ids = [SHOWREEL.id, ...videos.map((video) => video.id)]
+    expect(new Set(ids).size).toBe(ids.length)
   })
 })

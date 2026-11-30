@@ -5,7 +5,8 @@ import type { TranslationKey } from '@/i18n/types'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 
-// D18: no máximo 3 vídeos 16:9 por seção (curadoria; a grade tem 3 colunas)
+// D21: cada seção mostra 1 vertical + 3 horizontais (curadoria)
+const MAX_PORTRAIT = 1
 const MAX_LANDSCAPE = 3
 
 // Rótulo de cada categoria: o mesmo no eyebrow do capítulo e na faixa dos cards
@@ -29,36 +30,41 @@ export function VideoSection({ id, number, category, titleKey, source = videos, 
   const titleId = `${id}-title`
 
   const own = source.filter((video) => video.category === category)
+  const portrait = own.filter((video) => video.format === 'portrait').slice(0, MAX_PORTRAIT)
   const landscape = own.filter((video) => video.format === 'landscape').slice(0, MAX_LANDSCAPE)
-  const portrait = own.filter((video) => video.format === 'portrait')
+  // Ordem única (D21): o vertical é o 01. A ordem do DOM é a visual, a do teclado e a do leitor de tela
+  const ordered = [...portrait, ...landscape]
+  // O primeiro horizontal ganha destaque no desktop, ao lado do vertical
+  const featured = portrait.length > 0 ? landscape[0] : undefined
 
   return (
     <section id={id} aria-labelledby={titleId} className={cn('container-page pt-24 md:pt-40', className)}>
       <ChapterTitle id={titleId} number={number} eyebrow={label} title={t(titleKey)} />
 
-      {landscape.length > 0 && (
-        <ul className="mt-4 grid grid-cols-1 gap-4 md:mt-18 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {landscape.map((video, i) => (
-            <li key={video.id}>
-              <VideoCard video={video} number={i + 1} title={t(video.titleKey)} label={label} />
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {portrait.length > 0 && (
-        // Mobile: scroll horizontal vazando até a borda da tela. A partir de md: grade de 4/5 colunas.
-        <ul className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 py-2 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-5">
-          {portrait.map((video, i) => (
-            <li key={video.id} className="w-40 shrink-0 snap-start md:w-auto">
-              <VideoCard
-                video={video}
-                number={landscape.length + i + 1}
-                title={t(video.titleKey)}
-                label={label}
-              />
-            </li>
-          ))}
+      {ordered.length > 0 && (
+        // Mobile: 1 coluna. md: vertical + 3 empilhados. lg: 3 colunas, vertical ocupando 2 linhas.
+        <ul className="mt-4 grid grid-cols-1 gap-4 md:mx-auto md:mt-18 md:max-w-172 md:grid-cols-2 lg:max-w-none lg:grid-cols-3 lg:gap-6">
+          {ordered.map((video, i) => {
+            const isPortrait = video.format === 'portrait'
+            return (
+              <li
+                key={video.id}
+                className={cn(
+                  isPortrait && 'mx-auto w-full max-w-65 md:max-w-none md:row-span-3 lg:row-span-2',
+                  video === featured && 'lg:col-span-2',
+                )}
+              >
+                <VideoCard
+                  video={video}
+                  number={i + 1}
+                  title={t(video.titleKey)}
+                  label={label}
+                  // A partir de md o vertical segue a altura da coluna ao lado (as bases se alinham)
+                  className={cn(isPortrait && 'md:aspect-auto md:h-full')}
+                />
+              </li>
+            )
+          })}
         </ul>
       )}
     </section>

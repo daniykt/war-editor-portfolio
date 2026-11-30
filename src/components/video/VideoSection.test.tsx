@@ -50,29 +50,35 @@ describe('VideoSection', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
   })
 
-  it('continua a numeração nos reels depois dos 16:9', () => {
-    renderSection([
-      video('aaa', 'motion', 'landscape'),
-      video('bbb', 'motion', 'landscape'),
-      video('ccc', 'motion', 'portrait'),
-      video('ddd', 'motion', 'portrait'),
-    ], 'motion')
+  it('coloca o vertical como 01, antes dos horizontais', () => {
+    renderSection(
+      [
+        video('aaa', 'motion', 'landscape'),
+        video('bbb', 'motion', 'landscape'),
+        video('ccc', 'motion', 'portrait'),
+        video('ddd', 'motion', 'landscape'),
+      ],
+      'motion',
+    )
     const items = screen.getAllByRole('listitem')
-    expect(items).toHaveLength(4)
-    expect(within(items[2]).getAllByText('03').length).toBeGreaterThan(0)
+    expect(items.map((item) => item.querySelector('img')?.getAttribute('src')?.split('/')[4])).toEqual([
+      'ccc',
+      'aaa',
+      'bbb',
+      'ddd',
+    ])
+    expect(within(items[0]).getAllByText('01').length).toBeGreaterThan(0)
     expect(within(items[3]).getAllByText('04').length).toBeGreaterThan(0)
   })
 
-  it('só cria a faixa de reels quando há reels', () => {
-    const { unmount } = renderSection([video('aaa', 'talking-head', 'landscape')])
-    expect(screen.getAllByRole('list')).toHaveLength(1)
-    unmount()
-
+  it('usa uma lista só, com no máximo 1 vertical', () => {
     renderSection([
-      video('aaa', 'talking-head', 'landscape'),
+      video('aaa', 'talking-head', 'portrait'),
       video('bbb', 'talking-head', 'portrait'),
+      video('ccc', 'talking-head', 'landscape'),
     ])
-    expect(screen.getAllByRole('list')).toHaveLength(2)
+    expect(screen.getAllByRole('list')).toHaveLength(1)
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
   })
 
   it('é uma região rotulada pelo título do capítulo', () => {

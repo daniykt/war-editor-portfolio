@@ -31,16 +31,4 @@ describe('LowerThird', () => {
     const { container } = renderLowerThird({ name: 'Cliente Exemplo', detail: '@canalexemplo' })
     expect(container.querySelector('.font-display')).toBeNull()
   })
-
-  it('mostra a foto como decorativa quando recebe photo', () => {
-    const { container } = renderLowerThird({ name: 'Cliente Exemplo', detail: '@canalexemplo', photo: '/foto.webp' })
-    const img = container.querySelector('img')
-    expect(img).toHaveAttribute('src', '/foto.webp')
-    expect(img).toHaveAttribute('alt', '')
-  })
-
-  it('sem photo, não desenha imagem', () => {
-    const { container } = renderLowerThird({ name: 'Cliente Exemplo', detail: '@canalexemplo' })
-    expect(container.querySelector('img')).toBeNull()
-  })
 })

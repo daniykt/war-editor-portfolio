@@ -7,6 +7,7 @@ export type Testimonial = {
   name: string
   channel: string
   photo: string
+  photoAltKey: TranslationKey
   quoteKey: TranslationKey
   recommendationKey: TranslationKey
   subscribersKey: TranslationKey
@@ -19,6 +20,7 @@ export const testimonials: readonly Testimonial[] = [
     name: 'Eliel Barcelos',
     channel: 'Aeroporto',
     photo: eliel,
+    photoAltKey: 'testimonials.eliel.photoAlt',
     quoteKey: 'testimonials.eliel.quote',
     recommendationKey: 'testimonials.eliel.recommendation',
     subscribersKey: 'testimonials.eliel.subscribers',
@@ -28,6 +30,7 @@ export const testimonials: readonly Testimonial[] = [
     name: 'Edson',
     channel: 'Matemática com o Edson',
     photo: edson,
+    photoAltKey: 'testimonials.edson.photoAlt',
     quoteKey: 'testimonials.edson.quote',
     recommendationKey: 'testimonials.edson.recommendation',
     subscribersKey: 'testimonials.edson.subscribers',

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { LanguageToggle } from '@/components/layout/LanguageToggle'
-import { CONTACT } from '@/data/contact'
+import { CONTACT, CREDIT } from '@/data/contact'
 import { useTranslation } from '@/i18n/useTranslation'
 
 export function Footer() {
@@ -22,8 +22,20 @@ export function Footer() {
           <span className="sr-only">{t('common.newTab')}</span>
         </a>
         <LanguageToggle />
-        <p className="col-span-3 text-label font-medium text-text/60 normal-case lg:col-span-1 lg:justify-self-end">
-          © {year} Felipe Guerra
+      </div>
+      <div className="mt-2.5 flex flex-col gap-2 border-t border-primary/20 pt-4 text-label font-medium text-text/60 normal-case lg:flex-row lg:items-center lg:justify-between">
+        <p>© {year} Felipe Guerra</p>
+        <p>
+          {t('footer.madeBy')}{' '}
+          <a
+            href={CREDIT.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-0.5 inline-flex min-h-11 items-center text-primary underline underline-offset-4 hover:text-accent"
+          >
+            {CREDIT.name}
+            <span className="sr-only">{t('common.newTab')}</span>
+          </a>
         </p>
       </div>
     </footer>

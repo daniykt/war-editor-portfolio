@@ -68,6 +68,9 @@
     "copied": "Copied",
     "copyError": "Couldn’t copy. Select the username."
   },
+  "footer": {
+    "madeBy": "Made by"
+  },
   "about": {
     "lead": "“War” is simply the English translation of my last name.",
     "bodyStart": "I edit educational and talking-head content using Premiere Pro, After Effects and a ",

@@ -68,6 +68,9 @@
     "copied": "Copiado",
     "copyError": "Não deu para copiar. Selecione o usuário."
   },
+  "footer": {
+    "madeBy": "Feito por"
+  },
   "about": {
     "lead": "“War” é simplesmente a tradução em inglês do meu sobrenome.",
     "bodyStart": "Edito conteúdo educacional e talking head com Premiere Pro, After Effects e um ",

@@ -42,6 +42,17 @@ describe('About', () => {
     expect(items).toEqual(['Premiere Pro', 'After Effects', 'Motion Design', 'Sound Design'])
   })
 
+  it('as ferramentas reagem ao mouse sem virar controles', () => {
+    renderAbout()
+    const list = screen.getByRole('list', { name: 'Editing tools and skills' })
+    for (const item of within(list).getAllByRole('listitem')) {
+      expect(item).toHaveClass('hover:border-accent', 'hover:text-accent')
+      expect(item).not.toHaveClass('cursor-pointer')
+    }
+    expect(within(list).queryByRole('link')).not.toBeInTheDocument()
+    expect(within(list).queryByRole('button')).not.toBeInTheDocument()
+  })
+
   it('destaca "detail-first workflow" com a cor de destaque', () => {
     renderAbout()
     expect(screen.getByText('detail-first workflow')).toHaveClass('text-accent')

@@ -24,7 +24,7 @@ export function About() {
           </PortraitStage>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
           <p className="text-lead text-balance text-text">{t('about.lead')}</p>
           <p className="mt-4 text-body text-pretty text-text/80">
             {t('about.bodyStart')}
@@ -33,7 +33,7 @@ export function About() {
           </p>
           <ul aria-label={t('about.toolsLabel')} className="mt-8 flex flex-wrap gap-3">
             {TOOLS.map((tool) => (
-              <li key={tool} className="flex h-9 items-center border border-primary/60 px-4 text-label text-primary">
+              <li key={tool} className="flex h-9 items-center border border-primary/60 px-4 text-label text-primary hover:border-accent hover:text-accent">
                 {tool}
               </li>
             ))}

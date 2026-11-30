@@ -1,9 +1,7 @@
 import { Check } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
-
-type CopyStatus = 'idle' | 'copied' | 'error'
 
 type CopyButtonProps = {
   value: string
@@ -12,24 +10,9 @@ type CopyButtonProps = {
 
 export function CopyButton({ value, className }: CopyButtonProps) {
   const { t } = useTranslation()
-  const [status, setStatus] = useState<CopyStatus>('idle')
-  const timeout = useRef<number | undefined>(undefined)
+  const { status, copy } = useCopyToClipboard(value)
   const copied = status === 'copied'
   const message = { idle: '', copied: t('contact.copied'), error: t('contact.copyError') }[status]
-
-  // Limpa o temporizador se o componente sair da tela
-  useEffect(() => () => window.clearTimeout(timeout.current), [])
-
-  async function copy() {
-    window.clearTimeout(timeout.current)
-    try {
-      await navigator.clipboard.writeText(value)
-      setStatus('copied')
-      timeout.current = window.setTimeout(() => setStatus('idle'), 2000)
-    } catch {
-      setStatus('error')
-    }
-  }
 
   return (
     <>

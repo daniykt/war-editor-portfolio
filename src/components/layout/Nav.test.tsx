@@ -68,6 +68,68 @@ describe('Nav: troca de idioma', () => {
   })
 })
 
+describe('Nav: animação da troca de idioma', () => {
+  // O jsdom não tem View Transitions: o mock chama o callback na hora, como o navegador faria
+  function mockViewTransition() {
+    const start = vi.fn((update: () => void) => {
+      update()
+      return {} as ViewTransition
+    })
+    document.startViewTransition = start as unknown as typeof document.startViewTransition
+    return start
+  }
+
+  beforeEach(() => localStorage.clear())
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'startViewTransition')
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  it('usa a View Transitions API e troca o idioma ao clicar em EN', async () => {
+    const start = mockViewTransition()
+    renderNav('pt')
+
+    await userEvent.setup().click(getToggle('Idioma').en)
+
+    expect(start).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('link', { name: 'Work' })).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('troca sem chamar a API com prefers-reduced-motion', async () => {
+    const start = mockViewTransition()
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query }) as MediaQueryList)
+    renderNav('pt')
+
+    await userEvent.setup().click(getToggle('Idioma').en)
+
+    expect(start).not.toHaveBeenCalled()
+    expect(screen.getByRole('link', { name: 'Work' })).toBeInTheDocument()
+  })
+
+  it('não chama a API ao clicar no idioma já selecionado', async () => {
+    const start = mockViewTransition()
+    renderNav('pt')
+
+    await userEvent.setup().click(getToggle('Idioma').pt)
+
+    expect(start).not.toHaveBeenCalled()
+    expect(getToggle('Idioma').pt).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('mantém o foco no botão clicado após a troca', async () => {
+    mockViewTransition()
+    renderNav('pt')
+    const { en } = getToggle('Idioma')
+
+    await userEvent.setup().click(en)
+
+    expect(getToggle('Language').en).toBe(en)
+    expect(en).toHaveFocus()
+  })
+})
+
 describe('Nav: barra flutuante', () => {
   const original = window.IntersectionObserver
   afterEach(() => vi.stubGlobal('IntersectionObserver', original))

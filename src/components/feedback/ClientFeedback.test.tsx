@@ -29,6 +29,19 @@ describe('ClientFeedback', () => {
     expect(screen.getAllByRole('figure')).toHaveLength(2)
   })
 
+  it('mostra a foto de cada cliente com texto alternativo no idioma ativo', () => {
+    renderFeedback('en')
+    expect(screen.getByRole('img', { name: 'Eliel Barcelos’ profile picture' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Edson’s illustrated avatar' })).toBeInTheDocument()
+  })
+
+  it('mantém a ordem foto, citação e assinatura nos 2 depoimentos', () => {
+    renderFeedback()
+    for (const figure of screen.getAllByRole('figure')) {
+      expect([...figure.children].map((child) => child.tagName)).toEqual(['IMG', 'BLOCKQUOTE', 'FIGCAPTION'])
+    }
+  })
+
   it('marca cada citação como pt-BR em português', () => {
     const { container } = renderFeedback()
     const quotes = container.querySelectorAll('blockquote')

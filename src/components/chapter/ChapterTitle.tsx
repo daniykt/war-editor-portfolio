@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { m, useReducedMotion, type Variants } from 'motion/react'
 import { stopMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -34,13 +34,16 @@ export function ChapterTitle({ number, eyebrow, title, id, className }: ChapterT
   const headingId = id ?? autoId
   // O MotionConfig só tira o "y": aqui a entrada some inteira (D9)
   const reduceMotion = useReducedMotion()
+  // Estado próprio em vez de whileInView: palavras criadas depois (troca de idioma) já nascem visíveis
+  const [seen, setSeen] = useState(false)
 
   return (
     <m.div
       className={cn('flex flex-col gap-2 md:flex-row md:items-start', className)}
       variants={sequence}
-      initial={reduceMotion ? false : 'hidden'}
-      whileInView="visible"
+      initial={reduceMotion || seen ? false : 'hidden'}
+      animate={reduceMotion || seen ? 'visible' : 'hidden'}
+      onViewportEnter={() => setSeen(true)}
       viewport={{ once: true, amount: 0.6 }}
     >
       {number !== undefined && (

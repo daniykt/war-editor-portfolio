@@ -1,8 +1,36 @@
 import type { ComponentProps } from 'react'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import { LazyMotion, domAnimation } from 'motion/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ChapterTitle } from './ChapterTitle'
+
+// IntersectionObserver controlável. Fica no topo porque o Motion cria o
+// observer uma vez e o reaproveita entre os testes.
+let enterView = () => {}
+vi.stubGlobal(
+  'IntersectionObserver',
+  class {
+    readonly root = null
+    readonly rootMargin = ''
+    readonly thresholds: number[] = []
+    private callback: IntersectionObserverCallback
+    constructor(callback: IntersectionObserverCallback) {
+      this.callback = callback
+    }
+    observe(target: Element) {
+      enterView = () =>
+        this.callback(
+          [{ isIntersecting: true, target } as unknown as IntersectionObserverEntry],
+          this as unknown as IntersectionObserver,
+        )
+    }
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+  },
+)
 
 function renderTitle(props: Partial<ComponentProps<typeof ChapterTitle>> = {}) {
   render(
@@ -46,5 +74,22 @@ describe('ChapterTitle', () => {
   it('não afasta o texto do topo sem número', () => {
     renderTitle()
     expect(screen.getByText('TALKING-HEAD').parentElement).not.toHaveClass('md:pt-4')
+  })
+
+  it('mostra as palavras novas quando o título ganha palavras depois da entrada', async () => {
+    const tree = (title: string) => (
+      <LazyMotion features={domAnimation} strict>
+        <ChapterTitle eyebrow="TALKING-HEAD" title={title} />
+      </LazyMotion>
+    )
+    const { rerender } = render(tree('Um dois'))
+    expect(screen.getByText('dois')).toHaveStyle({ opacity: '0' })
+
+    act(() => enterView())
+    await waitFor(() => expect(screen.getByText('dois')).toHaveStyle({ opacity: '1' }))
+
+    rerender(tree('Um dois três quatro'))
+    await waitFor(() => expect(screen.getByText('três')).toHaveStyle({ opacity: '1' }))
+    await waitFor(() => expect(screen.getByText('quatro')).toHaveStyle({ opacity: '1' }))
   })
 })

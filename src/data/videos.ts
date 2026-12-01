@@ -11,7 +11,7 @@ export type Video = {
   thumbnail?: string // opcional: capa própria em vez da do YouTube
 }
 
-// TODO: títulos reais do Felipe (hoje provisórios no i18n)
+// Os títulos ficam em src/i18n/pt.json e en.json
 export const videos: readonly Video[] = [
   { id: 'SmUtlii7iT8', titleKey: 'videos.th1.title', category: 'talking-head', format: 'portrait' },
   { id: 'qqqibaB-rbk', titleKey: 'videos.th2.title', category: 'talking-head', format: 'landscape' },

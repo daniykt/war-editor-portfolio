@@ -25,14 +25,14 @@
     "close": "Close"
   },
   "videos": {
-    "th1": { "title": "Talking-head 01" },
-    "th2": { "title": "Talking-head 02" },
-    "th3": { "title": "Talking-head 03" },
-    "th4": { "title": "Talking-head 04" },
-    "mo1": { "title": "Motion 01" },
-    "mo2": { "title": "Motion 02" },
-    "mo3": { "title": "Motion 03" },
-    "mo4": { "title": "Motion 04" }
+    "th1": { "title": "Defeat Lust" },
+    "th2": { "title": "Re-edit for Ronxhall" },
+    "th3": { "title": "Re-edit for Brian Pruett" },
+    "th4": { "title": "Re-edit for Anji Martin" },
+    "mo1": { "title": "Investment" },
+    "mo2": { "title": "Gemini Era" },
+    "mo3": { "title": "Goggins, Vox style" },
+    "mo4": { "title": "Choose Your Anime" }
   },
   "video": {
     "watch": "WATCH ▶",

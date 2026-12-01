@@ -13,7 +13,7 @@ export type Testimonial = {
   subscribersKey: TranslationKey
 }
 
-// Conteúdo do site atual. TODO: confirmar inscritos, nome (Eliel) e a tradução em PT antes de publicar
+// Conteúdo do site atual
 export const testimonials: readonly Testimonial[] = [
   {
     id: 'eliel',

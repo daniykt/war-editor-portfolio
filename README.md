@@ -6,14 +6,6 @@
 
 ---
 
-![React](https://img.shields.io/badge/React-1B1919?style=for-the-badge&logo=react&logoColor=F5E8C7)
-![Vite](https://img.shields.io/badge/Vite-1B1919?style=for-the-badge&logo=vite&logoColor=F5E8C7)
-![TypeScript](https://img.shields.io/badge/TypeScript-1B1919?style=for-the-badge&logo=typescript&logoColor=F5E8C7)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-1B1919?style=for-the-badge&logo=tailwindcss&logoColor=F5E8C7)
-![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-1B1919?style=for-the-badge&logo=shadcnui&logoColor=F5E8C7)
-![Motion](https://img.shields.io/badge/Motion-1B1919?style=for-the-badge)
-![Vitest](https://img.shields.io/badge/Vitest-1B1919?style=for-the-badge&logo=vitest&logoColor=F5E8C7)
-
 [![CI](https://img.shields.io/github/actions/workflow/status/daniykt/war-editor-portfolio/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/daniykt/war-editor-portfolio/actions)
 ![Idiomas](https://img.shields.io/badge/idiomas-PT%20%7C%20EN-C6D3F5?style=flat-square)
 

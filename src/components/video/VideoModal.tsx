@@ -31,9 +31,10 @@ export function VideoModal({ videoId, title, meta, aspect = 'landscape', trigger
         showCloseButton={false}
         className={cn(
           'gap-0 border-0 bg-transparent p-0 sm:max-w-none',
+          // A largura também é limitada pela altura: 8rem guardam o Fechar, o título e a legenda
           aspect === 'landscape'
-            ? 'w-[min(calc(100%-2rem),65rem)]'
-            : 'w-[min(calc(100%-2rem),calc(75svh*9/16))]',
+            ? 'w-[min(calc(100%-2rem),65rem,calc((100svh-8rem)*16/9))]'
+            : 'w-[min(calc(100%-2rem),calc(min(75svh,100svh-8rem)*9/16))]',
         )}
       >
         <DialogClose className="mb-2 flex h-11 items-center gap-2 justify-self-end text-label text-primary">

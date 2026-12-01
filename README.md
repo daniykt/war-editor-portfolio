@@ -32,7 +32,7 @@ Redesign do portfólio do editor de vídeo **Felipe Guerra** (War Editor), recon
 O visual segue o Custom Editing Kit do War: fundo escuro, creme, azul claro, fonte pixelada nos títulos e movimento em passos, como em stop-motion.
 
 > [!NOTE]
-> A landing está completa em português e inglês. A publicação em produção ainda está pendente.
+> A landing está completa em português e inglês, publicada em [war-editor-portfolio.vercel.app](https://war-editor-portfolio.vercel.app).
 
 ---
 
@@ -246,7 +246,7 @@ npx vercel         # preview
 npx vercel --prod  # produção
 ```
 
-O título, a descrição e as tags Open Graph estão no `index.html`. A imagem de compartilhamento é `public/og-image.jpg` (1200 × 630). Faltam `og:url` e `og:image`, que dependem do endereço de produção.
+O título, a descrição e as tags Open Graph estão no `index.html`. A imagem de compartilhamento é `public/og-image.jpg` (1200 × 630). `og:url` e `og:image` usam o endereço `https://war-editor-portfolio.vercel.app`: se o domínio mudar, atualize o `index.html`.
 
 </details>
 

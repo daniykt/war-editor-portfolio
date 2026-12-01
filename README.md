@@ -6,6 +6,14 @@
 
 ---
 
+![React](https://img.shields.io/badge/React-1B1919?style=for-the-badge&logo=react&logoColor=F5E8C7)
+![Vite](https://img.shields.io/badge/Vite-1B1919?style=for-the-badge&logo=vite&logoColor=F5E8C7)
+![TypeScript](https://img.shields.io/badge/TypeScript-1B1919?style=for-the-badge&logo=typescript&logoColor=F5E8C7)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-1B1919?style=for-the-badge&logo=tailwindcss&logoColor=F5E8C7)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-1B1919?style=for-the-badge&logo=shadcnui&logoColor=F5E8C7)
+![Motion](https://img.shields.io/badge/Motion-1B1919?style=for-the-badge&logoWidth=28&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDAgMTI4IDQ4IiB3aWR0aD0iMzciIGhlaWdodD0iMTQiPjxwYXRoIGZpbGw9IiNGNUU4QzciIGQ9Ik00OC4zNzkgMzkuOTk3TDIzLjA2MyA4OC4wMDNIMEwxOS43NyA1MC41MmMzLjA2NC01LjgxNCAxMC43MDgtMTAuNTIzIDE3LjA3OC0xMC41MjNaTTEwNC45MzcgNTJjMC02LjYzMSA1LjE2Mi0xMi4wMDIgMTEuNTMxLTEyLjAwMlMxMjggNDUuMzY4IDEyOCA1MmMwIDYuNjI5LTUuMTYyIDEyLTExLjUzMiAxMmMtNi4zNjkgMC0xMS41MzEtNS4zNy0xMS41MzEtMTIuMDAxTTUyLjcwMyAzOS45OTdoMjMuMDYzTDUwLjQ1IDg4LjAwM0gyNy4zODdabTI3LjIzOCAwaDIzLjA2M0w4My4yNDEgNzcuNDhjLTMuMDY1IDUuODE0LTEwLjcxNSAxMC41MjMtMTcuMDg0IDEwLjUyM0g1NC42MjVaIi8%2BPC9zdmc%2B)
+![Vitest](https://img.shields.io/badge/Vitest-1B1919?style=for-the-badge&logo=vitest&logoColor=F5E8C7)
+
 [![CI](https://img.shields.io/github/actions/workflow/status/daniykt/war-editor-portfolio/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/daniykt/war-editor-portfolio/actions)
 ![Idiomas](https://img.shields.io/badge/idiomas-PT%20%7C%20EN-C6D3F5?style=flat-square)
 

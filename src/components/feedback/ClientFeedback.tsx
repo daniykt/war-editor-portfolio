@@ -1,7 +1,14 @@
 import { ChapterTitle } from '@/components/chapter/ChapterTitle'
-import { LowerThird } from '@/components/lower-third/LowerThird'
 import { testimonials } from '@/data/testimonials'
 import { useTranslation } from '@/i18n/useTranslation'
+
+// D28: cantos "+" da moldura (mesmo vocabulário do Contato, D29)
+const corners = [
+  '-top-2.5 -left-2.5',
+  '-top-2.5 -right-2.5',
+  '-bottom-2.5 -left-2.5',
+  '-right-2.5 -bottom-2.5',
+]
 
 export function ClientFeedback() {
   const { t } = useTranslation()
@@ -16,10 +23,19 @@ export function ClientFeedback() {
         title={t('sections.feedback.title')}
       />
 
-      <ul className="mt-8 flex flex-col gap-16 md:mt-18 md:gap-20">
+      <ul className="mt-8 grid gap-7 md:mt-18 md:gap-8 lg:grid-cols-2">
         {testimonials.map((item) => (
-          <li key={item.id}>
-            <figure className="md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-x-8 lg:max-w-244 lg:gap-x-12">
+          <li key={item.id} className="relative">
+            {corners.map((position) => (
+              <span
+                key={position}
+                aria-hidden="true"
+                className={`pointer-events-none absolute flex size-4.5 items-center justify-center bg-bg text-xl/none text-primary ${position}`}
+              >
+                +
+              </span>
+            ))}
+            <figure className="grid h-full grid-cols-[7.5rem_minmax(0,1fr)] content-start gap-x-4 gap-y-5 border border-primary/70 px-5 py-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6 md:gap-y-6 md:p-8">
               <img
                 src={item.photo}
                 alt={t(item.photoAltKey)}
@@ -27,18 +43,26 @@ export function ClientFeedback() {
                 height={400}
                 loading="lazy"
                 decoding="async"
-                className="mb-5 size-30 border border-primary object-cover md:row-span-2 md:mb-0 lg:size-40"
+                className="col-start-1 row-start-1 size-30 border border-primary object-cover md:size-40"
               />
-              <blockquote lang={quoteLang}>
-                <p className="max-w-3xl text-quote text-text">{t(item.quoteKey)}</p>
+              <blockquote lang={quoteLang} className="col-span-2 row-start-2 border-t border-primary/40 pt-5">
+                <p className="text-quote text-text">{t(item.quoteKey)}</p>
                 <p className="mt-3 text-label text-accent">{t(item.recommendationKey)}</p>
               </blockquote>
-              <figcaption className="mt-8">
-                <LowerThird
-                  name={item.name}
-                  detail={item.channel}
-                  stat={{ value: t(item.subscribersKey), unit: t('testimonials.unit') }}
-                />
+              <figcaption className="col-start-2 row-start-1 flex flex-col items-start justify-end gap-2.5 md:flex-row md:items-end md:justify-between md:gap-4">
+                <div className="min-w-0">
+                  <p className="text-subtitle text-text">{item.name}</p>
+                  <p className="mt-0.5 text-label text-primary">{item.channel}</p>
+                </div>
+                <p className="shrink-0 text-primary md:text-right">
+                  <span className="sr-only">{`${t(item.subscribersKey)} ${t('testimonials.unit')}`}</span>
+                  <span aria-hidden="true" className="block font-display text-[2.75rem]/none md:text-[3.25rem]/none">
+                    {t(item.subscribersKey)}
+                  </span>
+                  <span aria-hidden="true" className="mt-1 block text-label">
+                    {t('testimonials.unit')}
+                  </span>
+                </p>
               </figcaption>
             </figure>
           </li>

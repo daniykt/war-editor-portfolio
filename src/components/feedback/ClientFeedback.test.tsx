@@ -65,4 +65,24 @@ describe('ClientFeedback', () => {
     expect(screen.getByText('Matemática com o Edson')).toBeInTheDocument()
     expect(screen.getByText('40,2K inscritos')).toBeInTheDocument()
   })
+
+  it('não tem links nos depoimentos (sem link para os canais)', () => {
+    renderFeedback()
+    expect(screen.queryAllByRole('link')).toHaveLength(0)
+  })
+
+  it('esconde os 4 cantos decorativos de cada cartão do leitor de tela', () => {
+    const { container } = renderFeedback()
+    for (const item of container.querySelectorAll('li')) {
+      const corners = [...item.querySelectorAll(':scope > span')]
+      expect(corners).toHaveLength(4)
+      corners.forEach((corner) => expect(corner).toHaveAttribute('aria-hidden', 'true'))
+    }
+  })
+
+  it('lê o número de inscritos como texto único para leitor de tela', () => {
+    renderFeedback('en')
+    expect(screen.getByText('196K subscribers')).toHaveClass('sr-only')
+    expect(screen.getByText('40.2K subscribers')).toHaveClass('sr-only')
+  })
 })

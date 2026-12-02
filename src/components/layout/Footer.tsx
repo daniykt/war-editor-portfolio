@@ -8,7 +8,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="container-page mt-24 pb-25 md:mt-30 lg:pb-16">
+    <footer className="container-page mt-24 pb-[calc(2.5rem+env(safe-area-inset-bottom))] md:mt-30 lg:pb-16">
       <div className="grid grid-cols-[auto_auto_auto] items-center justify-between border-t border-primary/20 pt-4 lg:grid-cols-[40%_18.333%_auto_1fr]">
         <p className="text-label text-primary">War Editor</p>
         <a

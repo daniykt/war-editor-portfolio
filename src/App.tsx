@@ -15,7 +15,13 @@ function App() {
       <LazyMotion features={domAnimation} strict>
         <main>
           <Hero />
-          <VideoSection id="work" number={1} category="talking-head" titleKey="sections.talkingHead.title" />
+          <VideoSection
+            id="work"
+            number={1}
+            category="talking-head"
+            titleKey="sections.talkingHead.title"
+            className="pt-0 md:pt-12 lg:pt-30"
+          />
           <VideoSection id="motion" number={2} category="motion" titleKey="sections.motion.title" />
           <ClientFeedback />
           <About />

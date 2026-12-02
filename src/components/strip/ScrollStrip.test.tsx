@@ -94,6 +94,94 @@ describe('ScrollStrip', () => {
   })
 })
 
+describe('ScrollStrip: rolagem', () => {
+  const VIEWPORT = 1000
+  const HEIGHT = 200
+  let frames: FrameRequestCallback[] = []
+  const flushFrames = () => {
+    const pending = frames
+    frames = []
+    pending.forEach((cb) => cb(0))
+  }
+
+  beforeEach(() => {
+    localStorage.clear()
+    motion.reduced = false
+    frames = []
+    vi.stubGlobal('innerHeight', VIEWPORT)
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb))
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+    return () => {
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    }
+  })
+
+  // Põe o topo da faixa em `top` (px a partir do topo da tela) e rola
+  function scrollTo(strip: HTMLElement, top: number) {
+    strip.getBoundingClientRect = () => ({ top, height: HEIGHT }) as DOMRect
+    dispatchEvent(new Event('scroll'))
+    flushFrames()
+    return strip.style.getPropertyValue('--q')
+  }
+
+  it('a rolagem muda --q em degraus: só valores k/16, de 0 a 1', () => {
+    const { container } = renderStrip()
+    const strip = container.firstElementChild as HTMLElement
+
+    // do topo entrando por baixo (top = 1000) até sair por cima (top = -200)
+    const values = new Set<string>()
+    for (let top = VIEWPORT; top >= -HEIGHT; top -= 7) values.add(scrollTo(strip, top))
+    values.add(scrollTo(strip, -HEIGHT))
+
+    const numbers = [...values].map(Number)
+    numbers.forEach((q) => expect(Number.isInteger(q * POSES)).toBe(true))
+    expect(numbers[0]).toBe(0)
+    expect(numbers.at(-1)).toBe(1)
+    expect(values.size).toBe(POSES + 1)
+  })
+
+  it('fora da tela, o progresso fica preso entre 0 e 1', () => {
+    const { container } = renderStrip()
+    const strip = container.firstElementChild as HTMLElement
+    expect(scrollTo(strip, 5000)).toBe('0')
+    expect(scrollTo(strip, -5000)).toBe('1')
+  })
+
+  it('calcula no máximo uma vez por quadro', () => {
+    const { container } = renderStrip()
+    const strip = container.firstElementChild as HTMLElement
+    const rect = vi.fn(() => ({ top: 400, height: HEIGHT }) as DOMRect)
+    strip.getBoundingClientRect = rect
+    dispatchEvent(new Event('scroll'))
+    dispatchEvent(new Event('scroll'))
+    dispatchEvent(new Event('resize'))
+    expect(frames).toHaveLength(1)
+    flushFrames()
+    expect(rect).toHaveBeenCalledTimes(1)
+  })
+
+  it('com movimento reduzido, não registra listener de rolagem', () => {
+    motion.reduced = true
+    const add = vi.spyOn(window, 'addEventListener')
+    renderStrip()
+    expect(add.mock.calls.filter(([type]) => type === 'scroll' || type === 'resize')).toHaveLength(0)
+  })
+
+  it('ao desmontar, remove os listeners', () => {
+    const add = vi.spyOn(window, 'addEventListener')
+    const remove = vi.spyOn(window, 'removeEventListener')
+    const { unmount } = renderStrip()
+    const onScroll = add.mock.calls.find(([type]) => type === 'scroll')?.[1]
+    expect(onScroll).toBeDefined()
+
+    unmount()
+    expect(remove).toHaveBeenCalledWith('scroll', onScroll)
+    expect(remove).toHaveBeenCalledWith('resize', onScroll)
+    expect(cancelAnimationFrame).toHaveBeenCalled()
+  })
+})
+
 describe('quantize', () => {
   it('usa 16 poses', () => {
     expect(POSES).toBe(16)

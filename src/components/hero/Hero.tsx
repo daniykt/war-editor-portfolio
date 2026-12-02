@@ -20,7 +20,7 @@ export function Hero() {
   const { t } = useTranslation()
 
   return (
-    <section className="container-page flex min-h-svh flex-col pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:pb-10">
+    <section className="container-page flex min-h-svh flex-col pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:pt-24 lg:pb-10">
      
       <Nav />                                                                   
 

@@ -30,7 +30,7 @@ export function LanguageToggle() {
             type="button"
             aria-pressed={language === option}
             onClick={() => changeLanguage(option)}
-            className="h-11 min-w-11 opacity-60 aria-pressed:underline aria-pressed:underline-offset-4 aria-pressed:opacity-100"
+            className="h-11 min-w-11 underline decoration-2 decoration-transparent underline-offset-4 opacity-60 transition-[text-decoration-color,opacity] duration-200 ease-[steps(4)] hover:opacity-100 hover:decoration-primary/50 aria-pressed:opacity-100 aria-pressed:decoration-primary motion-reduce:transition-none"
           >
             {option.toUpperCase()}
           </button>

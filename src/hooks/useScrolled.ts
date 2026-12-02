@@ -1,0 +1,15 @@
+import { useEffect, useState } from 'react'
+
+// Diz se a página já rolou além do topo
+export function useScrolled(offset = 8) {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > offset)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [offset])
+
+  return scrolled
+}

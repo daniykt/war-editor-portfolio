@@ -5,6 +5,38 @@ import { Nav } from '@/components/layout/Nav'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import type { Language } from '@/i18n/types'
 
+// IntersectionObserver de mentira: o teste decide quando cada seção "entra na faixa de leitura"
+type Recorded = { callback: IntersectionObserverCallback; targets: Element[] }
+const recorded: Recorded[] = []
+
+class IntersectionObserverMock {
+  private readonly record: Recorded
+  constructor(callback: IntersectionObserverCallback) {
+    this.record = { callback, targets: [] }
+    recorded.push(this.record)
+  }
+  observe(target: Element) {
+    this.record.targets.push(target)
+  }
+  unobserve() {}
+  disconnect() {
+    this.record.targets = []
+  }
+  takeRecords() {
+    return []
+  }
+}
+
+// Avisa todos os observers que observam a seção com esse id
+function notify(id: string, isIntersecting: boolean) {
+  act(() => {
+    for (const { callback, targets } of recorded) {
+      const target = targets.find((el) => el.id === id)
+      if (target) callback([{ isIntersecting, target } as unknown as IntersectionObserverEntry], {} as IntersectionObserver)
+    }
+  })
+}
+
 // Grava o idioma antes do render: sem isso o Provider decidiria pelo navigator.language do jsdom
 function renderNav(language: Language = 'pt') {
   localStorage.setItem('war-language', language)
@@ -130,38 +162,81 @@ describe('Nav: animação da troca de idioma', () => {
   })
 })
 
-describe('Nav: barra flutuante', () => {
+describe('Nav: com seções na página', () => {
   const original = window.IntersectionObserver
-  afterEach(() => vi.stubGlobal('IntersectionObserver', original))
 
-  it('some no mobile enquanto o Contact está na tela', () => {
-    // Mock local: o teste decide quando a seção "entra na tela"
-    let notify: (isIntersecting: boolean) => void = () => {}
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        constructor(callback: IntersectionObserverCallback) {
-          notify = (isIntersecting) =>
-            callback([{ isIntersecting } as IntersectionObserverEntry], this as unknown as IntersectionObserver)
-        }
-        observe() {}
-        disconnect() {}
-      },
-    )
+  beforeEach(() => {
+    localStorage.setItem('war-language', 'pt')
+    recorded.length = 0
+    vi.stubGlobal('IntersectionObserver', IntersectionObserverMock)
     render(
       <LanguageProvider>
         <Nav />
-        <section id="contact" />
+        {['work', 'motion', 'feedback', 'about', 'contact'].map((id) => (
+          <section key={id} id={id} />
+        ))}
       </LanguageProvider>,
     )
+  })
+  afterEach(() => {
+    Reflect.deleteProperty(window, 'scrollY')
+    vi.stubGlobal('IntersectionObserver', original)
+  })
+
+  it('barra flutuante: some no mobile enquanto o Contact está na tela', () => {
     const bar = screen.getByRole('list')
 
-    act(() => notify(true))
+    notify('contact', true)
     expect(bar).toHaveClass('max-lg:invisible')
     expect(bar).toHaveClass('max-lg:opacity-0')
 
-    act(() => notify(false))
+    notify('contact', false)
     expect(bar).not.toHaveClass('max-lg:invisible')
     expect(bar).not.toHaveClass('max-lg:opacity-0')
+  })
+
+  it('marca Trabalhos como atual em #work e em #motion, e só ele', () => {
+    notify('work', true)
+    expect(screen.getByRole('link', { name: 'Trabalhos' })).toHaveAttribute('aria-current', 'location')
+
+    notify('work', false)
+    notify('motion', true)
+    expect(screen.getByRole('link', { name: 'Trabalhos' })).toHaveAttribute('aria-current', 'location')
+    expect(screen.getByRole('link', { name: 'Sobre' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('marca Sobre e Contato quando as seções chegam à faixa de leitura', () => {
+    notify('about', true)
+    expect(screen.getByRole('link', { name: 'Sobre' })).toHaveAttribute('aria-current', 'location')
+    expect(screen.getByRole('link', { name: 'Trabalhos' })).not.toHaveAttribute('aria-current')
+
+    notify('about', false)
+    notify('contact', true)
+    expect(screen.getByRole('link', { name: /Contato/ })).toHaveAttribute('aria-current', 'location')
+    expect(screen.getByRole('link', { name: 'Sobre' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('nenhum link fica atual quando nenhuma seção da nav está na faixa (Hero, Depoimentos)', () => {
+    notify('work', true)
+    notify('work', false)
+
+    for (const link of screen.getAllByRole('link')) expect(link).not.toHaveAttribute('aria-current')
+  })
+
+  it('o header ganha fundo e fica compacto ao rolar, e volta ao topo', () => {
+    const header = screen.getByRole('banner')
+    expect(header).not.toHaveClass('lg:bg-bg')
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 120, configurable: true })
+      window.dispatchEvent(new Event('scroll'))
+    })
+    expect(header).toHaveClass('lg:bg-bg')
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+      window.dispatchEvent(new Event('scroll'))
+    })
+    expect(header).not.toHaveClass('lg:bg-bg')
   })
 })

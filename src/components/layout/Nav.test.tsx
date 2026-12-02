@@ -158,8 +158,10 @@ describe('Nav: barra flutuante', () => {
 
     act(() => notify(true))
     expect(bar).toHaveClass('max-lg:invisible')
+    expect(bar).toHaveClass('max-lg:opacity-0')
 
     act(() => notify(false))
     expect(bar).not.toHaveClass('max-lg:invisible')
+    expect(bar).not.toHaveClass('max-lg:opacity-0')
   })
 })

@@ -30,8 +30,8 @@ export function Nav() {
       <nav aria-label={t('nav.main')} className="flex items-center gap-8">
         <ul
           className={cn(
-            'fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 mx-auto flex max-w-120 items-center gap-2 border-2 border-primary bg-bg p-2 lg:static lg:mx-0 lg:max-w-none lg:gap-8 lg:border-0 lg:p-0',
-            contactVisible && 'max-lg:invisible',
+            'fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 mx-auto flex max-w-120 items-center gap-2 border-2 border-primary bg-bg p-2 lg:static lg:mx-0 lg:max-w-none lg:gap-8 lg:border-0 lg:p-0 max-lg:transition-[transform,opacity,visibility] max-lg:duration-300 max-lg:ease-[steps(4)] motion-reduce:transition-none',
+            contactVisible && 'max-lg:invisible max-lg:translate-y-[calc(100%+2rem+env(safe-area-inset-bottom))] max-lg:opacity-0',
           )}
         >
           {links.map((link) => (

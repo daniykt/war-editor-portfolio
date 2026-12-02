@@ -47,7 +47,7 @@ export function Contact() {
         <li className="flex min-h-11 flex-wrap items-center gap-x-2 lg:min-h-10">
           <span>Discord</span>
           <span className="select-all">{CONTACT.discord}</span>
-          <CopyButton value={CONTACT.discord} className="ml-auto lg:ml-2" />
+          <CopyButton value={CONTACT.discord} className="lg:ml-2" />
         </li>
       </ul>
     </section>

@@ -83,4 +83,14 @@ describe('VideoCard', () => {
     expect(heroImg).toHaveAttribute('loading', 'eager')
     expect(heroImg).toHaveAttribute('fetchpriority', 'high')
   })
+
+  it('esconde a capa do card enquanto o modal está aberto (a capa "sai" com o quadro)', async () => {
+    const { img } = renderCard()
+    expect(img.className).toContain('group-data-popup-open:invisible')
+
+    const button = screen.getByRole('button', { name: /assistir/i })
+    await userEvent.setup().click(button)
+
+    expect(button).toHaveAttribute('data-popup-open')
+  })
 })

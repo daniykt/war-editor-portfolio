@@ -55,6 +55,7 @@ export function VideoCard({ video, number, title, label, priority = false, class
       title={title}
       meta={label}
       aspect={video.format}
+      cover={status === 'loaded' ? sources[sourceIndex] : undefined}
       trigger={
         <button
           type="button"
@@ -90,7 +91,12 @@ export function VideoCard({ video, number, title, label, priority = false, class
             decoding="async"
             onLoad={(event) => settle(event.currentTarget)}
             onError={handleError}
-            className={cn('absolute inset-0 size-full object-cover', status !== 'loaded' && 'opacity-0')}
+            className={cn(
+              'absolute inset-0 size-full object-cover',
+              status !== 'loaded' && 'opacity-0',
+              // Com o modal aberto, a capa "sai" do card junto com o quadro (D24)
+              'group-data-popup-open:invisible',
+            )}
           />
 
           {/* Faixa (lower third): 2px para dentro, cresce para cima no hover/foco */}

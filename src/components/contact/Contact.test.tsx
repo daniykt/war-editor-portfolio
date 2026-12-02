@@ -4,6 +4,7 @@ import { LazyMotion, domAnimation } from 'motion/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Contact } from '@/components/contact/Contact'
+import { CONTACT } from '@/data/contact'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import type { Language } from '@/i18n/types'
 
@@ -122,5 +123,20 @@ describe('Contact', () => {
     await user.click(screen.getByRole('button', { name: 'Copy Discord username' }))
 
     expect(discordStatus()).toHaveTextContent('Couldn’t copy. Select the username.')
+  })
+
+  it('o cartão tem os 4 cantos "+" escondidos dos leitores de tela (D29)', () => {
+    const { container } = renderContact()
+    const corners = Array.from(container.querySelectorAll('[aria-hidden="true"]')).filter(
+      (el) => el.tagName === 'SPAN' && el.textContent === '+',
+    )
+    expect(corners).toHaveLength(4)
+  })
+
+  it('mostra o e-mail uma vez e o link mailto aponta para CONTACT.email (D29)', () => {
+    const { container } = renderContact()
+    expect(screen.getAllByText(CONTACT.email)).toHaveLength(1)
+    const mailto = container.querySelector('a[href^="mailto:"]')
+    expect(mailto).toHaveAttribute('href', `mailto:${CONTACT.email}`)
   })
 })

@@ -1,14 +1,7 @@
 import { ChapterTitle } from '@/components/chapter/ChapterTitle'
+import { CornerMarks } from '@/components/ui/CornerMarks'
 import { testimonials } from '@/data/testimonials'
 import { useTranslation } from '@/i18n/useTranslation'
-
-// D28: cantos "+" da moldura (mesmo vocabulário do Contato, D29)
-const corners = [
-  '-top-2.5 -left-2.5',
-  '-top-2.5 -right-2.5',
-  '-bottom-2.5 -left-2.5',
-  '-right-2.5 -bottom-2.5',
-]
 
 export function ClientFeedback() {
   const { t } = useTranslation()
@@ -26,15 +19,7 @@ export function ClientFeedback() {
       <ul className="mt-8 grid gap-7 md:mt-18 md:gap-8 lg:grid-cols-2">
         {testimonials.map((item) => (
           <li key={item.id} className="relative">
-            {corners.map((position) => (
-              <span
-                key={position}
-                aria-hidden="true"
-                className={`pointer-events-none absolute flex size-4.5 items-center justify-center bg-bg text-xl/none text-primary ${position}`}
-              >
-                +
-              </span>
-            ))}
+            <CornerMarks />
             <figure className="grid h-full grid-cols-[7.5rem_minmax(0,1fr)] content-start gap-x-4 gap-y-5 border border-primary/70 px-5 py-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6 md:gap-y-6 md:p-8">
               <img
                 src={item.photo}

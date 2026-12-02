@@ -4,6 +4,7 @@ import { Contact } from '@/components/contact/Contact'
 import { ClientFeedback } from '@/components/feedback/ClientFeedback'
 import { Hero } from '@/components/hero/Hero'
 import { Footer } from '@/components/layout/Footer'
+import { ScrollStrip } from '@/components/strip/ScrollStrip'
 import { VideoSection } from '@/components/video/VideoSection'
 import { useScrollToHash } from '@/hooks/useScrollToHash'
 
@@ -23,6 +24,7 @@ function App() {
             className="pt-0 md:pt-12 lg:pt-30"
           />
           <VideoSection id="motion" number={2} category="motion" titleKey="sections.motion.title" />
+          <ScrollStrip />
           <ClientFeedback />
           <About />
           <Contact />

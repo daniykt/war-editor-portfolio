@@ -131,11 +131,11 @@
 }
 ::view-transition-new(root) {
     mix-blend-mode: normal;
-    animation: pixel-wipe 600ms steps(8) both;
+    animation: pixel-wipe 900ms steps(8) both;
 }
 @keyframes pixel-wipe {
-    from { clip-path: polygon(0 0, 0 0, 0 16.67%, -24px 16.67%, -24px 33.33%, -48px 33.33%, -48px 50%, -72px 50%, -72px 66.67%, -96px 66.67%, -96px 83.33%, -120px 83.33%, -120px 100%, 0 100%); }
-    to   { clip-path: polygon(0 0, calc(100% + 120px) 0, calc(100% + 120px) 16.67%, calc(100% + 96px) 16.67%, calc(100% + 96px) 33.33%, calc(100% + 72px) 33.33%, calc(100% + 72px) 50%, calc(100% + 48px) 50%, calc(100% + 48px) 66.67%, calc(100% + 24px) 66.67%, calc(100% + 24px) 83.33%, 100% 83.33%, 100% 100%, 0 100%); }
+    from { clip-path: polygon(0 0, 0 0, 0 16.67%, -48px 16.67%, -48px 33.33%, -96px 33.33%, -96px 50%, -144px 50%, -144px 66.67%, -192px 66.67%, -192px 83.33%, -240px 83.33%, -240px 100%, 0 100%); }
+    to   { clip-path: polygon(0 0, calc(100% + 240px) 0, calc(100% + 240px) 16.67%, calc(100% + 192px) 16.67%, calc(100% + 192px) 33.33%, calc(100% + 144px) 33.33%, calc(100% + 144px) 50%, calc(100% + 96px) 50%, calc(100% + 96px) 66.67%, calc(100% + 48px) 66.67%, calc(100% + 48px) 83.33%, 100% 83.33%, 100% 100%, 0 100%); }
 }
 
 /* Régua da página: largura máxima e margens laterais iguais em todas as seções */

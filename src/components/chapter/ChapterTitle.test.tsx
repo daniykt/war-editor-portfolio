@@ -66,6 +66,13 @@ describe('ChapterTitle', () => {
     expect(screen.getByRole('heading', { level: 2 }).id).not.toBe('')
   })
 
+  it('pinta o rótulo na cor de destaque e deixa o título e o número como estavam', () => {
+    renderTitle({ number: 1 })
+    expect(screen.getByText('TALKING-HEAD')).toHaveClass('text-accent')
+    expect(screen.getByRole('heading', { level: 2 })).toHaveClass('text-primary')
+    expect(screen.getByText('01')).toHaveClass('text-primary/40')
+  })
+
   it('afasta o texto do topo quando há número', () => {
     renderTitle({ number: 1 })
     expect(screen.getByText('TALKING-HEAD').parentElement).toHaveClass('md:pt-4')

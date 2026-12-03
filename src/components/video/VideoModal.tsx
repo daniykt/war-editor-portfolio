@@ -102,6 +102,7 @@ export function VideoModal({ videoId, title, meta, aspect = 'landscape', cover, 
           ref={attachFrame}
           className={cn('relative border-2 border-primary bg-bg', landscape ? 'aspect-video' : 'aspect-[9/16]')}
           style={{ transformOrigin: 'top left' }}
+          data-cursor="native" // cursor da mão (#65): o iframe não avisa a página quando o mouse entra; a borda avisa
         >
           {cover && <img src={cover} alt="" className="absolute inset-0 size-full object-cover" />}
           {ready && (

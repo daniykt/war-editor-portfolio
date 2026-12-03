@@ -74,7 +74,8 @@
     "copyError": "Não deu para copiar. Selecione o usuário."
   },
   "footer": {
-    "madeBy": "Feito por"
+    "madeBy": "Feito por",
+    "backToTop": "Voltar ao topo"
   },
   "about": {
     "lead": "“War” é simplesmente a tradução em inglês do meu sobrenome.",

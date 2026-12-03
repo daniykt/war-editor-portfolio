@@ -20,6 +20,13 @@
         to   { opacity: 1; translate: 0 0; }
     }
 
+    --animate-pulo: pulo 0.5s step-end infinite;
+    @keyframes pulo {
+        0%   { translate: 0 0; }
+        50%  { translate: 0 -6px; }
+        100% { translate: 0 0; }
+    }
+
     --animate-espera: espera 0.45s step-end infinite;
     @keyframes espera {
         0%   { opacity: 1; }

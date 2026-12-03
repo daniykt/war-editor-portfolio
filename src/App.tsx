@@ -7,10 +7,12 @@ import { Hero } from '@/components/hero/Hero'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollStrip } from '@/components/strip/ScrollStrip'
 import { VideoSection } from '@/components/video/VideoSection'
+import { useClickSounds } from '@/hooks/useClickSounds'
 import { useScrollToHash } from '@/hooks/useScrollToHash'
 
 function App() {
   useScrollToHash()
+  useClickSounds()
 
   return (
     <MotionConfig reducedMotion="user">                         

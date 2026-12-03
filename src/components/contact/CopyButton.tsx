@@ -19,6 +19,7 @@ export function CopyButton({ value, className }: CopyButtonProps) {
       <button
         type="button"
         onClick={copy}
+        data-sound="none" // o som vem quando a cópia dá certo
         aria-label={copied ? undefined : t('contact.copyLabel')}
         className={cn(
           'inline-flex h-11 min-w-20 items-center justify-center gap-1 border px-4 text-label lg:h-9',

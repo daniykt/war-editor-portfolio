@@ -6,7 +6,6 @@ import punch from '@/assets/hands/punch.png?no-inline'
 import thumbsUp from '@/assets/hands/thumbs-up.png?no-inline'
 import {
   CURSOR_OK_EVENT,
-  FINE_POINTER_QUERY,
   OK_MS,
   PUNCH_MS,
   SETTLE_MS,
@@ -20,24 +19,13 @@ import {
   type Face,
   type Zone,
 } from '@/components/cursor/cursorRules'
+import { useFinePointer } from '@/hooks/useFinePointer'
 import { cn } from '@/lib/utils'
 
 const SRC = { point: pointUp, punch, thumb: thumbsUp, ok }
 
 // Classe no <html> que esconde o cursor do sistema (regras em index.css)
 const ROOT_CLASS = 'hand-cursor'
-
-function useFinePointer() {
-  const [fine, setFine] = useState(() => !!window.matchMedia?.(FINE_POINTER_QUERY).matches)
-  useEffect(() => {
-    const query = window.matchMedia?.(FINE_POINTER_QUERY)
-    if (!query?.addEventListener) return
-    const onChange = () => setFine(query.matches)
-    query.addEventListener('change', onChange)
-    return () => query.removeEventListener('change', onChange)
-  }, [])
-  return fine
-}
 
 export function HandCursor() {
   const fine = useFinePointer()

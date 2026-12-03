@@ -74,6 +74,7 @@ export function VideoCard({ video, number, title, label, priority = false, play 
       trigger={
         <button
           type="button"
+          data-sound="video"
           // Texto visível inteiro e na mesma ordem (WCAG 2.5.3); fixo porque a categoria vira "WATCH ▶" no hover/foco
           aria-label={`${index} ${title} ${label}. ${t('video.watchLabel')}`}
           className={cn(

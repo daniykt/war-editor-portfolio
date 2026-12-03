@@ -20,6 +20,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       <button
         type="button"
         onClick={copy}
+        data-sound="none" // o som vem quando a cópia dá certo
         className={cn(
           'mt-4 flex h-14 w-full items-center justify-center gap-2 border border-accent text-label md:w-60',
           copied ? 'text-accent' : 'bg-accent text-bg hover:border-primary hover:bg-primary',

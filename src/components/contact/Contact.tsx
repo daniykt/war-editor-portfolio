@@ -9,7 +9,8 @@ import { CopyEmailButton } from './CopyEmailButton'
 export function Contact() {
   const { t } = useTranslation()
   return (
-    <section id="contact" aria-labelledby="contact-title" className="container-page pt-24 md:pt-40">
+    // Cursor da mão (#65): joia no fundo; e-mail e Discord com o cursor do sistema para selecionar
+    <section id="contact" aria-labelledby="contact-title" data-cursor="thumb" className="container-page pt-24 md:pt-40">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-8">
         <div>
           <ChapterTitle id="contact-title" eyebrow={t('sections.contact.eyebrow')} title={t('sections.contact.title')} className="max-w-225" />
@@ -18,7 +19,7 @@ export function Contact() {
         {/* D29: e-mail, ações e redes num cartão com moldura (mesmo vocabulário dos depoimentos) */}
         <div className="relative border border-primary/70 px-5 py-6 md:p-8">
           <CornerMarks />
-          <p className="text-lead wrap-anywhere text-primary select-all">{CONTACT.email}</p>
+          <p data-cursor="native" className="text-lead wrap-anywhere text-primary select-all">{CONTACT.email}</p>
           <CopyEmailButton email={CONTACT.email} />
           <a href={`mailto:${CONTACT.email}`} className="mt-2 flex min-h-11 w-fit items-center text-caption text-primary underline underline-offset-4 hover:text-accent">{t('contact.openApp')}</a>
           <p className="mt-6 border-t border-primary/40 pt-5 text-label text-primary/60">{t('contact.elsewhere')}</p>
@@ -35,7 +36,7 @@ export function Contact() {
             <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 md:grid-cols-[6.5rem_minmax(0,1fr)]">
               <span>Discord</span>
               <div className="flex flex-wrap items-center">
-                <span className="inline-flex min-h-11 items-center border border-primary/60 px-4 text-primary select-all">{CONTACT.discord}</span>
+                <span data-cursor="native" className="inline-flex min-h-11 items-center border border-primary/60 px-4 text-primary select-all">{CONTACT.discord}</span>
                 <CopyButton value={CONTACT.discord} className="-ml-px lg:h-11" />
               </div>
             </li>

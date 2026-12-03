@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useReducedMotion } from 'motion/react'
+import ok from '@/assets/hands/ok.png?no-inline'
 import pointUp from '@/assets/hands/point-up.png?no-inline'
 import punch from '@/assets/hands/punch.png?no-inline'
+import thumbsUp from '@/assets/hands/thumbs-up.png?no-inline'
 import {
+  CURSOR_OK_EVENT,
   FINE_POINTER_QUERY,
+  OK_MS,
   PUNCH_MS,
   SETTLE_MS,
   SPRITES,
@@ -18,7 +22,7 @@ import {
 } from '@/components/cursor/cursorRules'
 import { cn } from '@/lib/utils'
 
-const SRC = { point: pointUp, punch }
+const SRC = { point: pointUp, punch, thumb: thumbsUp, ok }
 
 // Classe no <html> que esconde o cursor do sistema (regras em index.css)
 const ROOT_CLASS = 'hand-cursor'
@@ -49,6 +53,22 @@ function Hand() {
   const [outside, setOutside] = useState(false) // mouse fora da janela
   const [zone, setZone] = useState<Zone>('normal')
   const [punchFace, setPunchFace] = useState<Face | null>(null) // soco em andamento
+  const [okShown, setOkShown] = useState(false) // OK depois de copiar
+
+  // OK por OK_MS a cada cópia; outra cópia no meio reinicia a contagem (um único timeout)
+  useEffect(() => {
+    let okTimer = 0
+    const onOk = () => {
+      clearTimeout(okTimer)
+      setOkShown(true)
+      okTimer = window.setTimeout(() => setOkShown(false), OK_MS)
+    }
+    window.addEventListener(CURSOR_OK_EVENT, onOk)
+    return () => {
+      window.removeEventListener(CURSOR_OK_EVENT, onOk)
+      clearTimeout(okTimer)
+    }
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -145,17 +165,17 @@ function Hand() {
   }, [reduceMotion])
 
   const punching = punchFace !== null
-  const pose = poseFor(punching)
+  const pose = poseFor({ ok: okShown, punching, zone })
   const sprite = SPRITES[pose]
   const visible = active && !outside && zone !== 'native'
-  const clickable = zone === 'clickable' && !punching
+  const clickable = zone === 'clickable' && pose === 'point' // sem pulso durante o soco e o OK
 
   const imgStyle: CSSProperties = {
     // tamanho fixo em px: o preflight (height: auto) recalcularia a altura pela proporção do PNG
     width: sprite.width,
     height: sprite.height,
     transformOrigin: `${sprite.hotspotX}px ${sprite.hotspotY}px`,
-    transform: `translate(${-sprite.hotspotX}px, ${-sprite.hotspotY}px)${punching && punchFace < 0 ? ' scaleX(-1)' : ''}`,
+    transform: `translate(${-sprite.hotspotX}px, ${-sprite.hotspotY}px)${pose === 'punch' && punchFace === -1 ? ' scaleX(-1)' : ''}`,
   }
 
   return (
@@ -172,10 +192,11 @@ function Hand() {
           className={cn(
             'hand-cursor-in',
             !reduceMotion && clickable && 'hand-cursor-pulse',
-            !reduceMotion && punching && 'hand-cursor-punch',
+            !reduceMotion && pose === 'punch' && 'hand-cursor-punch',
+            !reduceMotion && pose === 'ok' && 'hand-cursor-ok',
             reduceMotion && clickable && 'hand-cursor-big',
           )}
-          style={punching ? ({ '--d': punchFace } as CSSProperties) : undefined}
+          style={pose === 'punch' ? ({ '--d': punchFace } as CSSProperties) : undefined}
         >
           <img
             src={SRC[pose]}

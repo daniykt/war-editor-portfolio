@@ -138,6 +138,52 @@
     to   { clip-path: polygon(0 0, calc(100% + 240px) 0, calc(100% + 240px) 16.67%, calc(100% + 192px) 16.67%, calc(100% + 192px) 33.33%, calc(100% + 144px) 33.33%, calc(100% + 144px) 50%, calc(100% + 96px) 50%, calc(100% + 96px) 66.67%, calc(100% + 48px) 66.67%, calc(100% + 48px) 83.33%, 100% 83.33%, 100% 100%, 0 100%); }
 }
 
+/* Cursor da mão (#65, D19): a classe no <html> só entra depois do 1º movimento de mouse */
+html.hand-cursor,
+html.hand-cursor * {
+    cursor: none;
+}
+html.hand-cursor :is(input, textarea, select, [contenteditable], iframe),
+html.hand-cursor [data-cursor="native"],
+html.hand-cursor [data-cursor="native"] * {
+    cursor: auto;
+}
+/* Inclina em torno da ponta do dedo (o ponto 0 0 é o ponteiro) */
+.hand-cursor-tilt {
+    transform-origin: 0 0;
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 0.12s steps(3);
+}
+.hand-cursor-still {
+    transform: none;
+    transition: none;
+}
+.hand-cursor-in {
+    transform-origin: 0 0;
+}
+/* Clicável: 2 poses, sobe 3px */
+.hand-cursor-pulse {
+    animation: hand-cursor-pulse 0.5s steps(2, jump-none) infinite;
+}
+@keyframes hand-cursor-pulse {
+    to { transform: translateY(-3px); }
+}
+/* Soco: 4 poses em 300ms; --d = último sentido do mouse (1 ou -1) */
+.hand-cursor-punch {
+    animation: hand-cursor-punch 0.3s steps(1, end) both;
+}
+@keyframes hand-cursor-punch {
+    0%   { transform: translateX(calc(-6px * var(--d, 1))) scale(0.92); }
+    25%  { transform: translateX(calc(7px * var(--d, 1))) scale(1.12); }
+    50%  { transform: translateX(calc(3px * var(--d, 1))) scale(1.04); }
+    75%,
+    100% { transform: none; }
+}
+/* Movimento reduzido, em clicável: só um pouco maior, parada */
+.hand-cursor-big {
+    transform: scale(1.12);
+}
+
 /* Régua da página: largura máxima e margens laterais iguais em todas as seções */
 @utility container-page {
     width: 100%;

@@ -36,6 +36,14 @@ describe('VideoModal', () => {
     expect(screen.getByRole('button', { name: /fechar/i })).toHaveFocus()
   })
 
+  // Cursor da mão (#65): o iframe não avisa a página quando o mouse entra, então a borda do player é zona nativa
+  it('marca o quadro do player como zona do cursor do sistema', async () => {
+    const { user, trigger } = setup()
+    await user.click(trigger)
+    const iframe = await screen.findByTitle('Showreel')
+    expect(iframe.parentElement).toHaveAttribute('data-cursor', 'native')
+  })
+
   it('fecha com Esc, remove o iframe e devolve o foco ao gatilho', async () => {
     const { user, trigger } = setup()
     await user.click(trigger)

@@ -15,38 +15,9 @@ export type SoundName = keyof typeof SOUNDS
 
 const GAIN = 0.04
 const SILENCE = 0.001
-const STORAGE_KEY = 'war-sound'
 
-let choice: boolean | null = null // vale mesmo se o localStorage falhar
 let byMouse = false // o último clique veio do mouse?
 let context: AudioContext | null = null
-const listeners = new Set<() => void>()
-
-export function isSoundEnabled() {
-  if (choice !== null) return choice
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'on' // sem escolha salva: desligado
-  } catch {
-    return false
-  }
-}
-
-export function setSoundEnabled(enabled: boolean) {
-  choice = enabled
-  try {
-    localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off')
-  } catch {
-    // sem armazenamento (modo restrito): a escolha vale só nesta visita
-  }
-  listeners.forEach((notify) => notify())
-}
-
-export function subscribeSound(notify: () => void) {
-  listeners.add(notify)
-  return () => {
-    listeners.delete(notify)
-  }
-}
 
 // O navegador só libera o áudio dentro de um clique: o contexto nasce (ou volta) ali
 function getContext() {
@@ -57,7 +28,7 @@ function getContext() {
 }
 
 export function playSound(name: SoundName) {
-  if (!byMouse || !isSoundEnabled()) return
+  if (!byMouse) return
   const audio = getContext()
   if (!audio) return
 
@@ -91,7 +62,7 @@ export function listenClickSounds() {
     const element = event.target instanceof Element ? event.target.closest<HTMLElement>('a[href], button') : null
     if (!byMouse || !element) return
     if (element.dataset.sound === 'none') {
-      if (isSoundEnabled()) getContext() // libera o áudio para um som que vem depois (cópia)
+      getContext() // libera o áudio para um som que vem depois (cópia)
       return
     }
     playSound(element.dataset.sound === 'video' ? 'video' : 'click')

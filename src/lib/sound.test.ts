@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { listenClickSounds, setSoundEnabled } from '@/lib/sound'
+import { listenClickSounds } from '@/lib/sound'
 
 // Áudio de mentira: guarda a primeira frequência de cada oscilador criado
 const played: number[] = []
@@ -38,14 +38,11 @@ describe('sons de clique', () => {
   beforeEach(() => {
     vi.stubGlobal('AudioContext', AudioContextMock)
     played.length = 0
-    setSoundEnabled(true)
     stop = listenClickSounds()
   })
 
   afterEach(() => {
     stop()
-    setSoundEnabled(false)
-    localStorage.clear()
     document.body.innerHTML = ''
     vi.unstubAllGlobals()
   })
@@ -73,12 +70,6 @@ describe('sons de clique', () => {
     ['teclado', 'mouse', 0],
   ])('não toca com %s', (_, pointerType, detail) => {
     click(add('<button data-target>ok</button>'), pointerType, detail)
-    expect(played).toEqual([])
-  })
-
-  it('não toca com o som desligado', () => {
-    setSoundEnabled(false)
-    click(add('<button data-target>ok</button>'))
     expect(played).toEqual([])
   })
 })

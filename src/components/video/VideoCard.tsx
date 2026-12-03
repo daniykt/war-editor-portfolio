@@ -59,7 +59,8 @@ export function VideoCard({ video, number, title, label, priority = false, class
       trigger={
         <button
           type="button"
-          aria-label={`${t('video.watchLabel')}: ${title}`}
+          // Texto visível inteiro e na mesma ordem (WCAG 2.5.3); fixo porque a categoria vira "WATCH ▶" no hover/foco
+          aria-label={`${index} ${title} ${label}. ${t('video.watchLabel')}`}
           className={cn(
             'group relative block w-full cursor-pointer overflow-hidden bg-surface text-left',
             isPortrait ? 'aspect-[9/16]' : 'aspect-video',
@@ -107,10 +108,11 @@ export function VideoCard({ video, number, title, label, priority = false, class
               'group-hover:h-16 group-focus-visible:h-16',
             )}
           >
-            <span className="w-7.5 shrink-0 text-index text-primary/40">{index}</span>
+            {/* Os {' '} separam os textos no DOM (o axe junta spans sem espaço); em flex não aparecem */}
+            <span className="w-7.5 shrink-0 text-index text-primary/40">{index}</span>{' '}
             <span className="ml-3 flex min-w-0 flex-col">
-              <span className="truncate text-caption text-text">{title}</span>
-              <span className="truncate text-label text-primary group-hover:hidden group-focus-visible:hidden">{label}</span>
+              <span className="truncate text-caption text-text">{title}</span>{' '}
+              <span className="truncate text-label text-primary group-hover:hidden group-focus-visible:hidden">{label}</span>{' '}
               <span className="hidden truncate text-label text-accent group-hover:block group-focus-visible:block">
                 {t('video.watch')}
               </span>

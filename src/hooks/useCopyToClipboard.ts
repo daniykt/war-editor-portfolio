@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CURSOR_OK_EVENT } from '@/components/cursor/cursorRules'
+import { playSound } from '@/lib/sound'
 
 type CopyStatus = 'idle' | 'copied' | 'error'
 
@@ -17,6 +18,7 @@ export function useCopyToClipboard(value: string) {
       await navigator.clipboard.writeText(value)
       setStatus('copied')
       window.dispatchEvent(new Event(CURSOR_OK_EVENT)) // o cursor da mão mostra o OK (#65)
+      playSound('copied')
       timeout.current = window.setTimeout(() => setStatus('idle'), 2000)
     } catch {
       setStatus('error')

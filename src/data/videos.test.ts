@@ -24,6 +24,10 @@ describe('lista de vídeos', () => {
     expect(formats.sort()).toEqual(['landscape', 'landscape', 'landscape', 'portrait'])
   })
 
+  it('o showreel usa a capa local', () => {
+    expect(getThumbnails(SHOWREEL)).toEqual(['/showreel.webp'])
+  })
+
   it('não repete vídeo, nem o do topo', () => {
     const ids = [SHOWREEL.id, ...videos.map((video) => video.id)]
     expect(new Set(ids).size).toBe(ids.length)

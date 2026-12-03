@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import { VideoCard } from './VideoCard'
 
@@ -107,6 +107,27 @@ describe('VideoCard', () => {
     const { img: heroImg } = renderCard({ number: 0, priority: true })
     expect(heroImg).toHaveAttribute('loading', 'eager')
     expect(heroImg).toHaveAttribute('fetchpriority', 'high')
+  })
+
+  it('com priority, a cartela só aparece depois de 600 ms', () => {
+    vi.useFakeTimers()
+    renderCard({ number: 0, priority: true })
+    expect(screen.getAllByText('00')).toHaveLength(1) // só o da faixa
+
+    act(() => vi.advanceTimersByTime(599))
+    expect(screen.getAllByText('00')).toHaveLength(1)
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(screen.getAllByText('00')).toHaveLength(2)
+    vi.useRealTimers()
+  })
+
+  it('com priority, a capa que falha mostra a cartela parada na hora', () => {
+    const { img } = renderCard({ video: { id: 'abc123', format: 'landscape', thumbnail: '/capa.webp' }, number: 0, priority: true })
+    fireEvent.error(img)
+    const [cartela] = screen.getAllByText('00')
+    expect(screen.getAllByText('00')).toHaveLength(2)
+    expect(cartela).not.toHaveClass('motion-safe:animate-cartela')
   })
 
   it('esconde a capa do card enquanto o modal está aberto (a capa "sai" com o quadro)', async () => {

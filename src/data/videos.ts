@@ -28,6 +28,7 @@ export const SHOWREEL = {
   id: 'r_uNT8lOPr0',
   titleKey: 'hero.videoTitle',
   format: 'landscape',
+  thumbnail: '/showreel.webp', // capa local, com preload no index.html
 } satisfies Omit<Video, 'category'>
 
 // Capas em ordem de preferência: o card tenta a primeira e cai para a próxima se ela não existir

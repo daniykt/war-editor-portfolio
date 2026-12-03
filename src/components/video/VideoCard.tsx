@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getThumbnails, type Video } from '@/data/videos'
 import { VideoModal } from '@/components/video/VideoModal'
 import { useTranslation } from '@/i18n/useTranslation'
@@ -8,6 +8,9 @@ type ImageStatus = 'loading' | 'loaded' | 'error'
 
 // O YouTube responde a uma capa que não existe com um quadro cinza de 120x90
 const PLACEHOLDER_WIDTH = 120
+
+// No topo a capa é local e chega rápido: a cartela só entra se ela demorar
+const CARTELA_DELAY_MS = 600
 
 type VideoCardProps = {
   video: Pick<Video, 'id' | 'format' | 'thumbnail'> // serve para os vídeos e para o SHOWREEL
@@ -22,10 +25,18 @@ export function VideoCard({ video, number, title, label, priority = false, class
   const { t } = useTranslation()
   const [status, setStatus] = useState<ImageStatus>('loading')
   const [sourceIndex, setSourceIndex] = useState(0)
+  const [delayOver, setDelayOver] = useState(false)
   const sources = getThumbnails(video)
   const hasFallback = sourceIndex < sources.length - 1
   const isPortrait = video.format === 'portrait'
   const index = String(number).padStart(2, '0')
+  const showCartela = status === 'error' || (status === 'loading' && (!priority || delayOver))
+
+  useEffect(() => {
+    if (!priority) return
+    const timer = setTimeout(() => setDelayOver(true), CARTELA_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [priority])
 
   // Carregou: se veio o quadro cinza e ainda há outra capa, tenta a próxima
   const settle = useCallback(
@@ -68,7 +79,7 @@ export function VideoCard({ video, number, title, label, priority = false, class
           )}
         >
           {/* Cartela (D17): mesma no carregando e no falhou; só o carregando pisca */}
-          {status !== 'loaded' && (
+          {showCartela && (
             <span aria-hidden="true" className="absolute inset-x-0 top-0 bottom-13 flex items-center justify-center">
               <span
                 className={cn(

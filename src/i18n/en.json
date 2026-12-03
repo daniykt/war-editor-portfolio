@@ -74,7 +74,8 @@
     "copyError": "Couldn’t copy. Select the username."
   },
   "footer": {
-    "madeBy": "Made by"
+    "madeBy": "Made by",
+    "backToTop": "Back to top"
   },
   "about": {
     "lead": "“War” is simply the English translation of my last name.",

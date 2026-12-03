@@ -52,6 +52,34 @@ describe('Footer', () => {
     expect(link.closest('p')).toHaveTextContent('Feito por daniykt')
   })
 
+  it.each([
+    ['pt', 'Voltar ao topo'],
+    ['en', 'Back to top'],
+  ] as const)('a mão e o texto formam um único link para o topo (%s)', (language, name) => {
+    renderFooter(language)
+    const link = screen.getByRole('link', { name })
+    expect(link).toHaveAttribute('href', '#top')
+
+    const hand = link.querySelector('img') as HTMLImageElement
+    expect(hand).toHaveAttribute('alt', '')
+    expect(hand).toHaveAttribute('width', '45')
+    expect(hand).toHaveAttribute('height', '78')
+    expect(hand).toHaveClass('[image-rendering:pixelated]', 'motion-safe:group-hover:animate-pulo')
+  })
+
+  it('não repete a navegação nem os canais do Contato', () => {
+    renderFooter()
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).queryByRole('navigation')).not.toBeInTheDocument()
+    expect(within(footer).queryByText(/instagram|discord|@gmail/i)).not.toBeInTheDocument()
+    expect(within(footer).getAllByRole('link')).toHaveLength(3) // topo, YouTube e crédito
+  })
+
+  it('o idioma do rodapé some no desktop, onde o header já tem', () => {
+    renderFooter()
+    expect(screen.getByRole('group', { name: 'Language' }).parentElement).toHaveClass('lg:hidden')
+  })
+
   it('troca o idioma e atualiza o aria-pressed dos dois botões', async () => {
     const user = userEvent.setup()
     renderFooter('pt')

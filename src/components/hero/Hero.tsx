@@ -60,6 +60,7 @@ export function Hero() {
           title={t(SHOWREEL.titleKey)}
           label={t('video.showreel')}
           priority
+          play={fontReady}
           className="min-w-0 xl:w-140"
         />
       </div>

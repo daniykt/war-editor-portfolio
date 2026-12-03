@@ -14,6 +14,19 @@
     --color-text: #f5f4f0;
     --color-surface: #221f1e;   /* fundo da cartela (D17) */
 
+    --animate-entrada: entrada 0.8s steps(4, jump-start) both;
+    @keyframes entrada {
+        from { opacity: 0; translate: 0 16px; }
+        to   { opacity: 1; translate: 0 0; }
+    }
+
+    --animate-espera: espera 0.45s step-end infinite;
+    @keyframes espera {
+        0%   { opacity: 1; }
+        33%  { opacity: 0.3; }
+        100% { opacity: 0.3; }
+    }
+
     --animate-cartela: cartela 0.8s step-end infinite;
     @keyframes cartela {
         0%   { opacity: 0.12; }

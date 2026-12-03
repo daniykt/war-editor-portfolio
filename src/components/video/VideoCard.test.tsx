@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import { VideoCard } from './VideoCard'
 
@@ -26,6 +26,9 @@ function renderCard(props: Partial<ComponentProps<typeof VideoCard>> = {}, langu
 
 describe('VideoCard', () => {
   beforeEach(() => localStorage.clear())
+  afterEach(() => {
+    vi.useRealTimers()
+  })
 
   it('é um botão com o nome "<número> <título> <categoria>. Assistir"', () => {
     renderCard()
@@ -107,6 +110,58 @@ describe('VideoCard', () => {
     const { img: heroImg } = renderCard({ number: 0, priority: true })
     expect(heroImg).toHaveAttribute('loading', 'eager')
     expect(heroImg).toHaveAttribute('fetchpriority', 'high')
+  })
+
+  it('com priority, o aviso de espera só aparece depois de 600 ms, sem a cartela', () => {
+    vi.useFakeTimers()
+    renderCard({ number: 0, priority: true })
+    act(() => vi.advanceTimersByTime(599))
+    expect(screen.queryByTestId('pixel-wait')).not.toBeInTheDocument()
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(screen.getByTestId('pixel-wait')).toBeInTheDocument()
+    expect(screen.getAllByText('00')).toHaveLength(1) // só o da faixa
+  })
+
+  it('com priority, o card entra quando a capa carrega', () => {
+    const { img } = renderCard({ number: 0, priority: true })
+    const button = screen.getByRole('button')
+    expect(button).toHaveClass('motion-safe:opacity-0')
+
+    fireEvent.load(img)
+    expect(button).toHaveClass('motion-safe:animate-entrada')
+    expect(button).not.toHaveClass('motion-safe:opacity-0')
+    expect(img).not.toHaveClass('motion-safe:transition-opacity')
+  })
+
+  it('com priority, o card não entra antes de ser liberado', () => {
+    const { img } = renderCard({ number: 0, priority: true, play: false })
+    fireEvent.load(img)
+    expect(screen.getByRole('button')).toHaveClass('motion-safe:opacity-0')
+  })
+
+  it('com priority, se a capa demora o card entra assim mesmo e a capa aparece em saltos', () => {
+    vi.useFakeTimers()
+    const { img } = renderCard({ number: 0, priority: true })
+    act(() => vi.advanceTimersByTime(600))
+    expect(screen.getByRole('button')).toHaveClass('motion-safe:animate-entrada')
+
+    fireEvent.load(img)
+    expect(img).toHaveClass('motion-safe:transition-opacity')
+  })
+
+  it('os cards das seções não têm entrada', () => {
+    renderCard()
+    expect(screen.getByRole('button').className).not.toMatch(/animate-entrada|motion-safe:opacity-0/)
+  })
+
+  it('com priority, a capa que falha mostra a cartela parada na hora', () => {
+    const { img } = renderCard({ video: { id: 'abc123', format: 'landscape', thumbnail: '/capa.webp' }, number: 0, priority: true })
+    fireEvent.error(img)
+    expect(screen.getByRole('button').className).not.toMatch(/animate-entrada|motion-safe:opacity-0/)
+    const [cartela] = screen.getAllByText('00')
+    expect(screen.getAllByText('00')).toHaveLength(2)
+    expect(cartela).not.toHaveClass('motion-safe:animate-cartela')
   })
 
   it('esconde a capa do card enquanto o modal está aberto (a capa "sai" com o quadro)', async () => {

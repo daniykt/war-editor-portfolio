@@ -1,12 +1,12 @@
 import type { ComponentProps } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import { VideoCard } from './VideoCard'
 
-function renderCard(props: Partial<ComponentProps<typeof VideoCard>> = {}) {
-  localStorage.setItem('war-language', 'pt')
+function renderCard(props: Partial<ComponentProps<typeof VideoCard>> = {}, language: 'pt' | 'en' = 'pt') {
+  localStorage.setItem('war-language', language)
   const { container } = render(
     <LanguageProvider>
       <VideoCard
@@ -27,9 +27,34 @@ function renderCard(props: Partial<ComponentProps<typeof VideoCard>> = {}) {
 describe('VideoCard', () => {
   beforeEach(() => localStorage.clear())
 
-  it('é um botão com o nome "Assistir: <título>"', () => {
+  it('é um botão com o nome "<número> <título> <categoria>. Assistir"', () => {
     renderCard()
-    expect(screen.getByRole('button', { name: 'Assistir: Talking-head 01' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '01 Talking-head 01 TALKING-HEAD. Assistir' })).toBeInTheDocument()
+  })
+
+  // WCAG 2.5.3: o nome contém o texto visível, na mesma ordem, e termina com a ação
+  it.each([
+    ['pt', 'Assistir'],
+    ['en', 'Watch'],
+  ] as const)('o nome contém número, título e categoria visíveis, nessa ordem, e termina com a ação (%s)', (language, action) => {
+    renderCard({}, language)
+    const button = screen.getByRole('button')
+    const name = button.getAttribute('aria-label') ?? ''
+
+    const parts = ['01', 'Talking-head 01', 'TALKING-HEAD'].map((text) => {
+      expect(within(button).getAllByText(text).length).toBeGreaterThan(0) // é texto visível do cartão
+      return name.indexOf(text)
+    })
+    expect(parts.every((position) => position >= 0)).toBe(true)
+    expect(parts).toEqual([...parts].sort((a, b) => a - b))
+    expect(name.endsWith(`. ${action}`)).toBe(true)
+  })
+
+  // O axe lê o texto do DOM: sem os espaços, vira "01Talking-head 01TALKING-HEAD" e a auditoria falha
+  it('separa por espaço o número, o título e a categoria no texto do DOM', () => {
+    renderCard({ title: 'Defeat Lust' })
+    fireEvent.load(screen.getByRole('button').querySelector('img') as HTMLImageElement) // tira a cartela
+    expect(screen.getByRole('button').textContent).toContain('01 Defeat Lust TALKING-HEAD')
   })
 
   it('abre o modal com o vídeo certo ao clicar', async () => {

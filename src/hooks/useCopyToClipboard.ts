@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { CURSOR_OK_EVENT } from '@/components/cursor/cursorRules'
 
 type CopyStatus = 'idle' | 'copied' | 'error'
 
@@ -15,6 +16,7 @@ export function useCopyToClipboard(value: string) {
     try {
       await navigator.clipboard.writeText(value)
       setStatus('copied')
+      window.dispatchEvent(new Event(CURSOR_OK_EVENT)) // o cursor da mão mostra o OK (#65)
       timeout.current = window.setTimeout(() => setStatus('idle'), 2000)
     } catch {
       setStatus('error')

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  CURSOR_OK_EVENT,
+  OK_MS,
   SPRITES,
   nextFace,
   nextVelocity,
@@ -59,13 +61,38 @@ describe('sentido e pose do soco', () => {
   })
 
   it('troca para o punho só durante o soco', () => {
-    expect(poseFor(false)).toBe('point')
-    expect(poseFor(true)).toBe('punch')
+    expect(poseFor({ ok: false, punching: false, zone: 'normal' })).toBe('point')
+    expect(poseFor({ ok: false, punching: true, zone: 'normal' })).toBe('punch')
   })
 
   it('tem o ponto do clique na ponta do dedo e no centro do punho', () => {
     expect(SPRITES.point).toEqual({ width: 22, height: 39, hotspotX: 12, hotspotY: 0 })
     expect(SPRITES.punch).toEqual({ width: 28, height: 21, hotspotX: 14, hotspotY: 10 })
+  })
+})
+
+describe('joia e OK (PR 2)', () => {
+  it('mostra a joia na zona thumb e aponta no resto', () => {
+    expect(poseFor({ ok: false, punching: false, zone: 'thumb' })).toBe('thumb')
+    expect(poseFor({ ok: false, punching: false, zone: 'clickable' })).toBe('point')
+    expect(poseFor({ ok: false, punching: false, zone: 'native' })).toBe('point')
+  })
+
+  it('precedência: OK > soco > joia > aponta', () => {
+    expect(poseFor({ ok: true, punching: true, zone: 'thumb' })).toBe('ok')
+    expect(poseFor({ ok: true, punching: false, zone: 'clickable' })).toBe('ok')
+    expect(poseFor({ ok: false, punching: true, zone: 'thumb' })).toBe('punch')
+    expect(poseFor({ ok: false, punching: false, zone: 'thumb' })).toBe('thumb')
+  })
+
+  it('tem os tamanhos fixos e os pontos do clique da joia e do OK', () => {
+    expect(SPRITES.thumb).toEqual({ width: 28, height: 30, hotspotX: 14, hotspotY: 15 })
+    expect(SPRITES.ok).toEqual({ width: 22, height: 36, hotspotX: 11, hotspotY: 18 })
+  })
+
+  it('o OK dura 1,2 s e o evento se chama cursor:ok', () => {
+    expect(OK_MS).toBe(1200)
+    expect(CURSOR_OK_EVENT).toBe('cursor:ok')
   })
 })
 
@@ -89,6 +116,21 @@ describe('zoneOf', () => {
     expect(zoneOf(el('<a href="#x" data-alvo>x</a>'))).toBe('clickable')
     expect(zoneOf(el('<div role="button" data-alvo>x</div>'))).toBe('clickable')
     expect(zoneOf(el('<details><summary data-alvo>x</summary></details>'))).toBe('clickable')
+  })
+
+  it('zona joia em [data-cursor="thumb"] e no que está dentro dela', () => {
+    expect(zoneOf(el('<section data-cursor="thumb" data-alvo></section>'))).toBe('thumb')
+    expect(zoneOf(el('<section data-cursor="thumb"><p><span data-alvo>x</span></p></section>'))).toBe('thumb')
+  })
+
+  it('prioridade: native > clickable > thumb > normal', () => {
+    // texto nativo dentro da zona joia (e dentro de um botão): cursor do sistema
+    expect(zoneOf(el('<section data-cursor="thumb"><button><span data-cursor="native" data-alvo>x</span></button></section>'))).toBe('native')
+    // botão e link dentro da zona joia continuam clicáveis
+    expect(zoneOf(el('<section data-cursor="thumb"><button data-alvo>x</button></section>'))).toBe('clickable')
+    expect(zoneOf(el('<section data-cursor="thumb"><a href="#x"><span data-alvo>x</span></a></section>'))).toBe('clickable')
+    // fora de tudo
+    expect(zoneOf(el('<section><p data-alvo>x</p></section>'))).toBe('normal')
   })
 
   it('pose normal no resto, em botão desabilitado e em link sem href', () => {

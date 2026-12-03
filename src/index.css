@@ -179,6 +179,16 @@ html.hand-cursor [data-cursor="native"] * {
     75%,
     100% { transform: none; }
 }
+/* OK depois de copiar: 3 poses em 300ms (0,8 → 1,15 → 1), a partir do ponto do clique */
+.hand-cursor-ok {
+    animation: hand-cursor-okpop 0.3s steps(1, end) both;
+}
+@keyframes hand-cursor-okpop {
+    0%      { transform: scale(0.8); }
+    33.33%  { transform: scale(1.15); }
+    66.67%,
+    100%    { transform: none; }
+}
 /* Movimento reduzido, em clicável: só um pouco maior, parada */
 .hand-cursor-big {
     transform: scale(1.12);

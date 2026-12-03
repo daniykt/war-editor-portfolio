@@ -4,6 +4,7 @@ import { LazyMotion, domAnimation } from 'motion/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Contact } from '@/components/contact/Contact'
+import { CURSOR_OK_EVENT } from '@/components/cursor/cursorRules'
 import { CONTACT } from '@/data/contact'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import type { Language } from '@/i18n/types'
@@ -131,6 +132,64 @@ describe('Contact', () => {
       (el) => el.tagName === 'SPAN' && el.textContent === '+',
     )
     expect(corners).toHaveLength(4)
+  })
+
+  describe('cursor da mão (#65)', () => {
+    const okEvents = () => {
+      const listener = vi.fn()
+      window.addEventListener(CURSOR_OK_EVENT, listener)
+      return listener
+    }
+
+    it('copiar o e-mail com sucesso emite cursor:ok uma vez', async () => {
+      const listener = okEvents()
+      const user = userEvent.setup()
+      renderContact()
+      await user.click(screen.getByRole('button', { name: 'Copy e-mail' }))
+      await screen.findByRole('button', { name: 'E-mail copied' })
+      expect(listener).toHaveBeenCalledTimes(1)
+      window.removeEventListener(CURSOR_OK_EVENT, listener)
+    })
+
+    it('copiar o Discord com sucesso emite cursor:ok uma vez', async () => {
+      const listener = okEvents()
+      const user = userEvent.setup()
+      renderContact()
+      await user.click(screen.getByRole('button', { name: 'Copy Discord username' }))
+      await screen.findByRole('button', { name: /Copied/ })
+      expect(listener).toHaveBeenCalledTimes(1)
+      window.removeEventListener(CURSOR_OK_EVENT, listener)
+    })
+
+    it('erro ao copiar não emite cursor:ok', async () => {
+      const listener = okEvents()
+      const user = userEvent.setup()
+      vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('negado'))
+      renderContact()
+      await user.click(screen.getByRole('button', { name: 'Copy e-mail' }))
+      await user.click(screen.getByRole('button', { name: 'Copy Discord username' }))
+      expect(discordStatus()).toHaveTextContent('Couldn’t copy. Select the username.')
+      expect(listener).not.toHaveBeenCalled()
+      window.removeEventListener(CURSOR_OK_EVENT, listener)
+    })
+
+    it('a seção é zona da joia; o e-mail e o Discord são zona do cursor do sistema', () => {
+      const { container } = renderContact()
+      expect(container.querySelector('section#contact')).toHaveAttribute('data-cursor', 'thumb')
+      expect(screen.getByText(CONTACT.email)).toHaveAttribute('data-cursor', 'native')
+      expect(screen.getByText(CONTACT.discord)).toHaveAttribute('data-cursor', 'native')
+      expect(container.querySelectorAll('[data-cursor]')).toHaveLength(3)
+    })
+
+    it('botões e links não têm data-cursor (contam como clicáveis)', () => {
+      const { container } = renderContact()
+      const clickables = container.querySelectorAll('button, a[href]')
+      expect(clickables.length).toBeGreaterThanOrEqual(4) // Copiar e-mail, mailto, Instagram, Copiar Discord
+      clickables.forEach((el) => {
+        expect(el).not.toHaveAttribute('data-cursor')
+        expect(el.closest('[data-cursor="native"]')).toBeNull()
+      })
+    })
   })
 
   it('mostra o e-mail uma vez e o link mailto aponta para CONTACT.email (D29)', () => {

@@ -19,7 +19,7 @@ const highlight: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
-    y: [16, 0, 0, -8],
+    y: [16, 0, -8, 0],
     color: 'var(--color-accent)',
     transition: {
       duration: 1,

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getThumbnails, type Video } from '@/data/videos'
+import { PixelReveal } from '@/components/video/PixelReveal'
 import { VideoModal } from '@/components/video/VideoModal'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
@@ -9,8 +10,8 @@ type ImageStatus = 'loading' | 'loaded' | 'error'
 // O YouTube responde a uma capa que não existe com um quadro cinza de 120x90
 const PLACEHOLDER_WIDTH = 120
 
-// No topo a capa é local e chega rápido: a cartela só entra se ela demorar
-const CARTELA_DELAY_MS = 600
+// No topo a capa é local e chega rápido: o aviso de espera só entra se ela demorar
+const WAIT_DELAY_MS = 600
 
 type VideoCardProps = {
   video: Pick<Video, 'id' | 'format' | 'thumbnail'> // serve para os vídeos e para o SHOWREEL
@@ -26,15 +27,20 @@ export function VideoCard({ video, number, title, label, priority = false, class
   const [status, setStatus] = useState<ImageStatus>('loading')
   const [sourceIndex, setSourceIndex] = useState(0)
   const [delayOver, setDelayOver] = useState(false)
+  // Entrada em pixels do topo: espera a capa, roda com ela e termina uma vez só
+  const [reveal, setReveal] = useState<HTMLImageElement | 'pending' | 'done'>('pending')
+  const finishReveal = useCallback(() => setReveal('done'), [])
   const sources = getThumbnails(video)
   const hasFallback = sourceIndex < sources.length - 1
   const isPortrait = video.format === 'portrait'
   const index = String(number).padStart(2, '0')
-  const showCartela = status === 'error' || (status === 'loading' && (!priority || delayOver))
+  const showCartela = status === 'error' || (status === 'loading' && !priority)
+  const showWait = status === 'loading' && priority && delayOver
+  const revealing = reveal instanceof HTMLImageElement
 
   useEffect(() => {
     if (!priority) return
-    const timer = setTimeout(() => setDelayOver(true), CARTELA_DELAY_MS)
+    const timer = setTimeout(() => setDelayOver(true), WAIT_DELAY_MS)
     return () => clearTimeout(timer)
   }, [priority])
 
@@ -42,9 +48,13 @@ export function VideoCard({ video, number, title, label, priority = false, class
   const settle = useCallback(
     (img: HTMLImageElement) => {
       if (hasFallback && img.naturalWidth === PLACEHOLDER_WIDTH) setSourceIndex(sourceIndex + 1)
-      else setStatus('loaded')
+      else {
+        setStatus('loaded')
+        const animate = priority && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        setReveal((current) => (current === 'pending' ? (animate ? img : 'done') : current))
+      }
     },
-    [hasFallback, sourceIndex],
+    [hasFallback, sourceIndex, priority],
   )
 
   const handleError = () => {
@@ -93,6 +103,19 @@ export function VideoCard({ video, number, title, label, priority = false, class
             </span>
           )}
 
+          {/* Topo com a capa demorando: três pixels no lugar da cartela */}
+          {showWait && (
+            <span
+              aria-hidden="true"
+              data-testid="pixel-wait"
+              className="absolute inset-x-0 top-0 bottom-13 flex items-center justify-center gap-2"
+            >
+              {['[animation-delay:0ms]', '[animation-delay:150ms]', '[animation-delay:300ms]'].map((delay) => (
+                <span key={delay} className={cn('size-2.5 bg-primary opacity-30 motion-safe:animate-espera', delay)} />
+              ))}
+            </span>
+          )}
+
           <img
             key={sources[sourceIndex]} // elemento novo a cada capa tentada
             ref={checkCached}
@@ -105,11 +128,13 @@ export function VideoCard({ video, number, title, label, priority = false, class
             onError={handleError}
             className={cn(
               'absolute inset-0 size-full object-cover',
-              status !== 'loaded' && 'opacity-0',
+              (status !== 'loaded' || revealing) && 'opacity-0',
               // Com o modal aberto, a capa "sai" do card junto com o quadro (D24)
               'group-data-popup-open:invisible',
             )}
           />
+
+          {revealing && <PixelReveal image={reveal} onDone={finishReveal} />}
 
           {/* Faixa (lower third): 2px para dentro, cresce para cima no hover/foco */}
           <span

@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import { VideoCard } from './VideoCard'
 
@@ -26,6 +26,15 @@ function renderCard(props: Partial<ComponentProps<typeof VideoCard>> = {}, langu
 
 describe('VideoCard', () => {
   beforeEach(() => localStorage.clear())
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  // O jsdom não desenha em canvas: basta um contexto que aceite o drawImage
+  const mockCanvas = () =>
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage: vi.fn() } as never)
 
   it('é um botão com o nome "<número> <título> <categoria>. Assistir"', () => {
     renderCard()
@@ -109,17 +118,45 @@ describe('VideoCard', () => {
     expect(heroImg).toHaveAttribute('fetchpriority', 'high')
   })
 
-  it('com priority, a cartela só aparece depois de 600 ms', () => {
+  it('com priority, o aviso de espera só aparece depois de 600 ms, sem a cartela', () => {
     vi.useFakeTimers()
     renderCard({ number: 0, priority: true })
-    expect(screen.getAllByText('00')).toHaveLength(1) // só o da faixa
-
     act(() => vi.advanceTimersByTime(599))
-    expect(screen.getAllByText('00')).toHaveLength(1)
+    expect(screen.queryByTestId('pixel-wait')).not.toBeInTheDocument()
 
     act(() => vi.advanceTimersByTime(1))
-    expect(screen.getAllByText('00')).toHaveLength(2)
-    vi.useRealTimers()
+    expect(screen.getByTestId('pixel-wait')).toBeInTheDocument()
+    expect(screen.getAllByText('00')).toHaveLength(1) // só o da faixa
+  })
+
+  it('com priority, a capa entra em pixels e depois fica nítida, uma vez só', () => {
+    vi.useFakeTimers()
+    mockCanvas()
+    const { img } = renderCard({ number: 0, priority: true })
+    fireEvent.load(img)
+    expect(screen.getByTestId('pixel-reveal')).toBeInTheDocument()
+    expect(img).toHaveClass('opacity-0')
+
+    act(() => vi.advanceTimersByTime(450))
+    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
+    expect(img).not.toHaveClass('opacity-0')
+
+    fireEvent.load(img)
+    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
+  })
+
+  it('com movimento reduzido, a capa do topo aparece direto', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const { img } = renderCard({ number: 0, priority: true })
+    fireEvent.load(img)
+    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
+    expect(img).not.toHaveClass('opacity-0')
+  })
+
+  it('os cards das seções não têm entrada em pixels', () => {
+    const { img } = renderCard()
+    fireEvent.load(img)
+    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
   })
 
   it('com priority, a capa que falha mostra a cartela parada na hora', () => {

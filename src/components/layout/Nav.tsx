@@ -34,7 +34,7 @@ export function Nav() {
     <header
       className={cn(
         'lg:fixed lg:inset-x-0 lg:top-0 lg:z-20 lg:border-b lg:border-transparent lg:transition-[background-color,border-color] lg:duration-200 lg:ease-[steps(4)] motion-reduce:transition-none',
-        scrolled && 'lg:border-primary/30 lg:bg-bg',
+        scrolled && 'lg:border-primary/30 lg:bg-bg lg:transition-none',
       )}
     >
       <div
@@ -59,7 +59,7 @@ export function Nav() {
         <nav aria-label={t('nav.main')} className="flex items-center gap-8">
           <ul
             className={cn(
-              'fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 mx-auto flex max-w-120 items-center gap-2 border-2 border-primary bg-bg p-2 lg:static lg:mx-0 lg:max-w-none lg:gap-8 lg:border-0 lg:p-0 max-lg:transition-[translate,opacity,visibility] max-lg:duration-300 max-lg:ease-[steps(4)] motion-reduce:transition-none',
+              'fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 mx-auto flex max-w-120 items-center gap-2 border-2 border-primary bg-bg p-2 lg:static lg:mx-0 lg:max-w-none lg:gap-8 lg:border-0 lg:bg-transparent lg:p-0 max-lg:transition-[translate,opacity,visibility] max-lg:duration-300 max-lg:ease-[steps(4)] motion-reduce:transition-none',
               contactVisible && 'max-lg:invisible max-lg:translate-y-[calc(100%+2rem+env(safe-area-inset-bottom))] max-lg:opacity-0',
             )}
           >

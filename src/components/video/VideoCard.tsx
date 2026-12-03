@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getThumbnails, type Video } from '@/data/videos'
-import { PixelReveal } from '@/components/video/PixelReveal'
 import { VideoModal } from '@/components/video/VideoModal'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
@@ -19,24 +18,23 @@ type VideoCardProps = {
   title: string // já traduzido
   label: string // categoria ou SHOWREEL, já traduzido
   priority?: boolean // só o Hero: imagem da primeira tela
+  play?: boolean // só o Hero: libera a entrada junto com o gancho
   className?: string
 }
 
-export function VideoCard({ video, number, title, label, priority = false, className }: VideoCardProps) {
+export function VideoCard({ video, number, title, label, priority = false, play = true, className }: VideoCardProps) {
   const { t } = useTranslation()
   const [status, setStatus] = useState<ImageStatus>('loading')
   const [sourceIndex, setSourceIndex] = useState(0)
   const [delayOver, setDelayOver] = useState(false)
-  // Entrada em pixels do topo: espera a capa, roda com ela e termina uma vez só
-  const [reveal, setReveal] = useState<HTMLImageElement | 'pending' | 'done'>('pending')
-  const finishReveal = useCallback(() => setReveal('done'), [])
   const sources = getThumbnails(video)
   const hasFallback = sourceIndex < sources.length - 1
   const isPortrait = video.format === 'portrait'
   const index = String(number).padStart(2, '0')
   const showCartela = status === 'error' || (status === 'loading' && !priority)
   const showWait = status === 'loading' && priority && delayOver
-  const revealing = reveal instanceof HTMLImageElement
+  // O card do topo espera a capa para entrar; se ela demorar, entra com os três pixels
+  const entered = play && (status !== 'loading' || delayOver)
 
   useEffect(() => {
     if (!priority) return
@@ -48,13 +46,9 @@ export function VideoCard({ video, number, title, label, priority = false, class
   const settle = useCallback(
     (img: HTMLImageElement) => {
       if (hasFallback && img.naturalWidth === PLACEHOLDER_WIDTH) setSourceIndex(sourceIndex + 1)
-      else {
-        setStatus('loaded')
-        const animate = priority && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-        setReveal((current) => (current === 'pending' ? (animate ? img : 'done') : current))
-      }
+      else setStatus('loaded')
     },
-    [hasFallback, sourceIndex, priority],
+    [hasFallback, sourceIndex],
   )
 
   const handleError = () => {
@@ -85,6 +79,9 @@ export function VideoCard({ video, number, title, label, priority = false, class
           className={cn(
             'group relative block w-full cursor-pointer overflow-hidden bg-surface text-left',
             isPortrait ? 'aspect-[9/16]' : 'aspect-video',
+            // Entrada do topo: sobe em saltos, como as palavras do gancho
+            priority && !entered && 'motion-safe:opacity-0',
+            priority && entered && status !== 'error' && 'motion-safe:animate-entrada',
             className,
           )}
         >
@@ -128,13 +125,13 @@ export function VideoCard({ video, number, title, label, priority = false, class
             onError={handleError}
             className={cn(
               'absolute inset-0 size-full object-cover',
-              (status !== 'loaded' || revealing) && 'opacity-0',
+              status !== 'loaded' && 'opacity-0',
+              // Capa que chega depois do card já na tela também aparece em saltos
+              priority && delayOver && 'motion-safe:transition-opacity motion-safe:duration-800 motion-safe:ease-[steps(4,jump-start)]',
               // Com o modal aberto, a capa "sai" do card junto com o quadro (D24)
               'group-data-popup-open:invisible',
             )}
           />
-
-          {revealing && <PixelReveal image={reveal} onDone={finishReveal} />}
 
           {/* Faixa (lower third): 2px para dentro, cresce para cima no hover/foco */}
           <span

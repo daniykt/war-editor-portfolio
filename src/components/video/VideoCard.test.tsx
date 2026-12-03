@@ -28,13 +28,7 @@ describe('VideoCard', () => {
   beforeEach(() => localStorage.clear())
   afterEach(() => {
     vi.useRealTimers()
-    vi.restoreAllMocks()
-    vi.unstubAllGlobals()
   })
-
-  // O jsdom não desenha em canvas: basta um contexto que aceite o drawImage
-  const mockCanvas = () =>
-    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage: vi.fn() } as never)
 
   it('é um botão com o nome "<número> <título> <categoria>. Assistir"', () => {
     renderCard()
@@ -129,39 +123,42 @@ describe('VideoCard', () => {
     expect(screen.getAllByText('00')).toHaveLength(1) // só o da faixa
   })
 
-  it('com priority, a capa entra em pixels e depois fica nítida, uma vez só', () => {
+  it('com priority, o card entra quando a capa carrega', () => {
+    const { img } = renderCard({ number: 0, priority: true })
+    const button = screen.getByRole('button')
+    expect(button).toHaveClass('motion-safe:opacity-0')
+
+    fireEvent.load(img)
+    expect(button).toHaveClass('motion-safe:animate-entrada')
+    expect(button).not.toHaveClass('motion-safe:opacity-0')
+    expect(img).not.toHaveClass('motion-safe:transition-opacity')
+  })
+
+  it('com priority, o card não entra antes de ser liberado', () => {
+    const { img } = renderCard({ number: 0, priority: true, play: false })
+    fireEvent.load(img)
+    expect(screen.getByRole('button')).toHaveClass('motion-safe:opacity-0')
+  })
+
+  it('com priority, se a capa demora o card entra assim mesmo e a capa aparece em saltos', () => {
     vi.useFakeTimers()
-    mockCanvas()
     const { img } = renderCard({ number: 0, priority: true })
-    fireEvent.load(img)
-    expect(screen.getByTestId('pixel-reveal')).toBeInTheDocument()
-    expect(img).toHaveClass('opacity-0')
-
-    act(() => vi.advanceTimersByTime(450))
-    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
-    expect(img).not.toHaveClass('opacity-0')
+    act(() => vi.advanceTimersByTime(600))
+    expect(screen.getByRole('button')).toHaveClass('motion-safe:animate-entrada')
 
     fireEvent.load(img)
-    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
+    expect(img).toHaveClass('motion-safe:transition-opacity')
   })
 
-  it('com movimento reduzido, a capa do topo aparece direto', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true }))
-    const { img } = renderCard({ number: 0, priority: true })
-    fireEvent.load(img)
-    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
-    expect(img).not.toHaveClass('opacity-0')
-  })
-
-  it('os cards das seções não têm entrada em pixels', () => {
-    const { img } = renderCard()
-    fireEvent.load(img)
-    expect(screen.queryByTestId('pixel-reveal')).not.toBeInTheDocument()
+  it('os cards das seções não têm entrada', () => {
+    renderCard()
+    expect(screen.getByRole('button').className).not.toMatch(/animate-entrada|motion-safe:opacity-0/)
   })
 
   it('com priority, a capa que falha mostra a cartela parada na hora', () => {
     const { img } = renderCard({ video: { id: 'abc123', format: 'landscape', thumbnail: '/capa.webp' }, number: 0, priority: true })
     fireEvent.error(img)
+    expect(screen.getByRole('button').className).not.toMatch(/animate-entrada|motion-safe:opacity-0/)
     const [cartela] = screen.getAllByText('00')
     expect(screen.getAllByText('00')).toHaveLength(2)
     expect(cartela).not.toHaveClass('motion-safe:animate-cartela')

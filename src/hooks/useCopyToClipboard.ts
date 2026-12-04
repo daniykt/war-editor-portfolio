@@ -7,6 +7,7 @@ type CopyStatus = 'idle' | 'copied' | 'error'
 // Copia um texto e volta para 'idle' 2 s depois do sucesso
 export function useCopyToClipboard(value: string) {
   const [status, setStatus] = useState<CopyStatus>('idle')
+  const [copies, setCopies] = useState(0) // quantas cópias deram certo: reinicia a animação do botão
   const timeout = useRef<number | undefined>(undefined)
 
   // Limpa o temporizador se o componente sair da tela
@@ -17,6 +18,7 @@ export function useCopyToClipboard(value: string) {
     try {
       await navigator.clipboard.writeText(value)
       setStatus('copied')
+      setCopies((total) => total + 1)
       window.dispatchEvent(new Event(CURSOR_OK_EVENT)) // o cursor da mão mostra o OK (#65)
       playSound('copied')
       timeout.current = window.setTimeout(() => setStatus('idle'), 2000)
@@ -25,5 +27,6 @@ export function useCopyToClipboard(value: string) {
     }
   }
 
-  return { status, copy }
+  // returned: o botão está de volta depois de uma cópia (anima a volta, não a primeira vez na tela)
+  return { status, copy, copies, returned: status === 'idle' && copies > 0 }
 }

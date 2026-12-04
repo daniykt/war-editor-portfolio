@@ -47,10 +47,19 @@ describe('About', () => {
     const list = screen.getByRole('list', { name: 'Editing tools and skills' })
     for (const item of within(list).getAllByRole('listitem')) {
       expect(item).toHaveClass('hover:border-accent', 'hover:text-accent')
-      expect(item).not.toHaveClass('cursor-pointer')
+      expect(item).not.toHaveClass('cursor-pointer', 'lift-pixel')
+      // Ícone decorativo: o nome visível é o que o leitor de tela anuncia
+      expect(item.querySelector('[aria-hidden="true"]')).not.toBeNull()
     }
     expect(within(list).queryByRole('link')).not.toBeInTheDocument()
     expect(within(list).queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('Premiere e After Effects usam o arquivo de logo; as outras, o desenho próprio', () => {
+    renderAbout()
+    const items = within(screen.getByRole('list', { name: 'Editing tools and skills' })).getAllByRole('listitem')
+    expect(items.map((item) => item.querySelector('img') !== null)).toEqual([true, true, false, false])
+    expect(items[0].querySelector('img')).toHaveAttribute('alt', '')
   })
 
   it('destaca "detail-first workflow" com a cor de destaque', () => {

@@ -116,6 +116,23 @@ describe('Contact', () => {
     expect(discordStatus()).toBeEmptyDOMElement()
   })
 
+  it('anima a volta do botão só depois de copiar', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderContact()
+    const button = screen.getByRole('button', { name: 'Copy e-mail' })
+    expect(button.firstElementChild?.className).not.toContain('animate-')
+
+    await user.click(button)
+    await screen.findByRole('button', { name: 'E-mail copied' })
+    expect(button.firstElementChild).toHaveClass('motion-safe:animate-copiado')
+
+    act(() => vi.advanceTimersByTime(2000))
+
+    expect(button).toHaveClass('motion-safe:animate-fundo')
+    expect(button.firstElementChild).toHaveClass('motion-safe:animate-troca')
+  })
+
   it('mostra o erro quando não consegue copiar', async () => {
     const user = userEvent.setup()
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('negado'))

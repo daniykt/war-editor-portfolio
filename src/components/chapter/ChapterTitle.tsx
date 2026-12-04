@@ -9,6 +9,7 @@ type ChapterTitleProps = {
   title: string
   id?: string // id do <h2>, para a <section aria-labelledby> (#10)
   className?: string
+  fit?: boolean // seções de vídeo: no desktop o título acompanha a altura da tela
 }
 
 // Ordem da D9: número → eyebrow → título
@@ -29,7 +30,7 @@ const words: Variants = {
   visible: { transition: { staggerChildren: 0.05 } },
 }
 
-export function ChapterTitle({ number, eyebrow, title, id, className }: ChapterTitleProps) {
+export function ChapterTitle({ number, eyebrow, title, id, className, fit = false }: ChapterTitleProps) {
   const autoId = useId()
   const headingId = id ?? autoId
   // O MotionConfig só tira o "y": aqui a entrada some inteira (D9)
@@ -47,17 +48,21 @@ export function ChapterTitle({ number, eyebrow, title, id, className }: ChapterT
       viewport={{ once: true, amount: 0.6 }}
     >
       {number !== undefined && (
-        <m.span aria-hidden="true" variants={piece} className="text-chapter text-primary/40 md:w-45 md:shrink-0">
+        <m.span
+          aria-hidden="true"
+          variants={piece}
+          className={cn('text-chapter text-primary/40 md:w-45 md:shrink-0', fit && 'lg:w-[1.25em] lg:text-[clamp(4.5rem,11svh,9rem)]')}
+        >
           {String(number).padStart(2, '0')}
         </m.span>
       )}
 
-      <div className={cn('flex flex-col gap-3 md:gap-4', number !== undefined && 'md:pt-4')}>
+      <div className={cn('flex flex-col gap-3 md:gap-4', number !== undefined && 'md:pt-4', fit && 'lg:gap-2 lg:pt-2')}>
         <m.p variants={piece} className="text-label text-accent">
           {eyebrow}
         </m.p>
 
-        <h2 id={headingId} className="text-headline text-balance text-primary">
+        <h2 id={headingId} className={cn('text-headline text-balance text-primary', fit && 'lg:text-[clamp(2rem,4.4svh,3rem)]')}>
           <span className="sr-only">{title}</span>
           <m.span aria-hidden="true" variants={words}>
             {title.split(' ').map((word, i) => (

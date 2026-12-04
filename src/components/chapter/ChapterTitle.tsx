@@ -9,7 +9,7 @@ type ChapterTitleProps = {
   title: string
   id?: string // id do <h2>, para a <section aria-labelledby> (#10)
   className?: string
-  fit?: boolean // seções de vídeo: no desktop o título acompanha a altura da tela
+  fit?: boolean // seções enquadradas (vídeos e Sobre): no desktop o título acompanha a altura da tela
 }
 
 // Ordem da D9: número → eyebrow → título

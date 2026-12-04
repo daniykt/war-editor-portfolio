@@ -16,8 +16,23 @@
 
     --animate-entrada: entrada 0.8s steps(4, jump-start) both;
     @keyframes entrada {
-        from { opacity: 0; transform: translateY(16px); }
+        from { opacity: 0; transform: translateY(var(--entrada-y, 16px)); }
         to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botão de copiar: o rótulo entra em saltos e, no "copiado", sai antes de voltar (2s no total) */
+    --animate-troca: troca 0.4s steps(4, jump-start) both;
+    --animate-copiado: troca 0.4s steps(4, jump-start) both, saida 0.3s steps(3, jump-end) 1.7s forwards;
+    --animate-fundo: fundo 0.4s steps(4, jump-start) both;
+    @keyframes troca {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes saida {
+        to { opacity: 0; transform: translateY(-8px); }
+    }
+    @keyframes fundo {
+        from { background-color: transparent; }
     }
 
     --animate-pulo: pulo 0.5s step-end infinite;
@@ -214,14 +229,30 @@ html.hand-cursor [data-cursor="native"] * {
     transform: scale(1.12);
 }
 
-/* Régua da página: largura máxima e margens laterais iguais em todas as seções */
 /* Sombra em pixel: o que sobe é clicável */
 @utility lift-pixel {
+    position: relative;
+    /* Área de toque que continua embaixo e à direita: sem tremer com o mouse na borda */
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+    }
     transition: translate 0.15s steps(2), box-shadow 0.15s steps(2);
     @media (hover: hover) {
         &:hover {
             translate: -4px -4px;
             box-shadow: 4px 4px 0 var(--color-primary);
+        }
+        &:hover::after {
+            inset: -1px -5px -5px -1px;
+        }
+    }
+    /* Alto contraste do Windows apaga a sombra: o hover vira contorno */
+    @media (forced-colors: active) {
+        &:hover {
+            outline: 2px solid Highlight;
+            outline-offset: 2px;
         }
     }
     &:focus-visible {
@@ -237,6 +268,17 @@ html.hand-cursor [data-cursor="native"] * {
     }
 }
 
+/* Seções de vídeo no desktop: a largura vem da altura da tela, para título e 4 vídeos caberem juntos.
+   15.625rem = header + título + vãos; 45rem é o mínimo em telas baixas */
+@utility section-fit {
+    @variant lg {
+        width: 100%;
+        max-width: max(45rem, calc((100svh - 15.625rem) * 16 / 9));
+        margin-inline: auto;
+    }
+}
+
+/* Régua da página: largura máxima e margens laterais iguais em todas as seções */
 @utility container-page {
     width: 100%;
     max-width: 90rem;         /* 1440px */

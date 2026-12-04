@@ -42,7 +42,7 @@ describe('useReveal', () => {
       { target: c, isIntersecting: false },
     ])
 
-    expect(delays()).toEqual(['0', '150', 'undefined'])
+    expect(delays()).toEqual(['0', '200', 'undefined'])
     expect(unobserve).toHaveBeenCalledTimes(2)
   })
 

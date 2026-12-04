@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { ChapterTitle } from '@/components/chapter/ChapterTitle'
 import { VideoCard } from '@/components/video/VideoCard'
 import { useReveal } from '@/hooks/useReveal'
@@ -40,39 +41,45 @@ export function VideoSection({ id, number, category, titleKey, source = videos, 
   const featured = portrait.length > 0 ? landscape[0] : undefined
 
   return (
-    <section id={id} aria-labelledby={titleId} className={cn('container-page pt-24 md:pt-40', className)}>
-      <ChapterTitle id={titleId} number={number} eyebrow={label} title={t(titleKey)} />
+    // lg: a âncora rola 80px a mais, para o título e a grade começarem logo abaixo do header
+    <section id={id} aria-labelledby={titleId} className={cn('container-page pt-24 md:pt-40 lg:-scroll-mt-20', className)}>
+      <div className="section-fit">
+        <ChapterTitle id={titleId} number={number} eyebrow={label} title={t(titleKey)} fit />
 
-      {ordered.length > 0 && (
-        // Mobile: 1 coluna. md: vertical + 3 empilhados. lg: 3 colunas, vertical ocupando 2 linhas.
-        <ul ref={listRef} className="mt-4 grid grid-cols-1 gap-4 md:mx-auto md:mt-18 md:max-w-172 md:grid-cols-2 lg:max-w-none lg:grid-cols-3 lg:gap-6">
-          {ordered.map((video, i) => {
-            const isPortrait = video.format === 'portrait'
-            const delay = delayOf(i) // undefined: ainda não apareceu na tela
-            return (
-              <li
-                key={video.id}
-                style={{ animationDelay: delay ? `${delay}ms` : undefined }}
-                className={cn(
-                  // Entrada igual à do vídeo do topo
-                  delay === undefined ? 'motion-safe:opacity-0' : 'motion-safe:animate-entrada',
-                  isPortrait && 'mx-auto w-full max-w-65 md:max-w-none md:row-span-3 lg:row-span-2',
-                  video === featured && 'lg:col-span-2',
-                )}
-              >
-                <VideoCard
-                  video={video}
-                  number={i + 1}
-                  title={t(video.titleKey)}
-                  label={label}
-                  // A partir de md o vertical segue a altura da coluna ao lado (as bases se alinham)
-                  className={cn(isPortrait && 'md:aspect-auto md:h-full')}
-                />
-              </li>
-            )
-          })}
-        </ul>
-      )}
+        {ordered.length > 0 && (
+          // Mobile: 1 coluna. md: vertical + 3 empilhados. lg: 3 colunas, vertical ocupando 2 linhas.
+          <ul ref={listRef} className="mt-4 grid grid-cols-1 gap-4 md:mx-auto md:mt-18 lg:mt-8 md:max-w-172 md:grid-cols-2 lg:max-w-none lg:grid-cols-3 lg:gap-6">
+            {ordered.map((video, i) => {
+              const isPortrait = video.format === 'portrait'
+              const delay = delayOf(i) // undefined: ainda não apareceu na tela
+              return (
+                <li
+                  key={video.id}
+                  // Nas seções a subida é maior (32px) que a do topo (16px)
+                  style={{ '--entrada-y': '32px', animationDelay: delay ? `${delay}ms` : undefined } as CSSProperties}
+                  className={cn(
+                    // Antes de aparecer não recebe clique; se o teclado chegar nele, aparece na hora
+                    delay === undefined
+                      ? 'motion-safe:pointer-events-none motion-safe:opacity-0 motion-safe:focus-within:pointer-events-auto motion-safe:focus-within:opacity-100'
+                      : 'motion-safe:animate-entrada',
+                    isPortrait && 'mx-auto w-full max-w-65 md:max-w-none md:row-span-3 lg:row-span-2',
+                    video === featured && 'lg:col-span-2',
+                  )}
+                >
+                  <VideoCard
+                    video={video}
+                    number={i + 1}
+                    title={t(video.titleKey)}
+                    label={label}
+                    // A partir de md o vertical segue a altura da coluna ao lado (as bases se alinham)
+                    className={cn(isPortrait && 'md:aspect-auto md:h-full')}
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
     </section>
   )
 }

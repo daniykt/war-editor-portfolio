@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const STAGGER_MS = 150
+const STAGGER_MS = 200
 
 // Marca cada filho da lista na primeira vez que aparece na tela.
 // Os que aparecem juntos entram em fila; delayOf(i) devolve o atraso, ou undefined se ainda não apareceu.
@@ -28,7 +28,8 @@ export function useReveal<T extends HTMLElement>() {
           ...Object.fromEntries(arrived.map((index, order) => [index, order * STAGGER_MS])),
         }))
       },
-      { threshold: 0.1 },
+      // Só conta depois de passar da faixa de baixo da tela, para a entrada ser vista
+      { threshold: 0.15, rootMargin: '0px 0px -12% 0px' },
     )
     items.forEach((item) => observer.observe(item))
     return () => observer.disconnect()

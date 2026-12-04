@@ -47,7 +47,9 @@ describe('About', () => {
     const list = screen.getByRole('list', { name: 'Editing tools and skills' })
     for (const item of within(list).getAllByRole('listitem')) {
       expect(item).toHaveClass('hover:border-accent', 'hover:text-accent')
-      expect(item).not.toHaveClass('cursor-pointer')
+      expect(item).not.toHaveClass('cursor-pointer', 'lift-pixel')
+      // Ícone decorativo: o nome visível é o que o leitor de tela anuncia
+      expect(item.querySelector('[aria-hidden="true"]')).not.toBeNull()
     }
     expect(within(list).queryByRole('link')).not.toBeInTheDocument()
     expect(within(list).queryByRole('button')).not.toBeInTheDocument()

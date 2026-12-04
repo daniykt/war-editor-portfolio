@@ -38,14 +38,17 @@ export function About() {
             <span className="text-accent">{t('about.bodyHighlight')}</span>
             {t('about.bodyEnd')}
           </p>
-          <ul aria-label={t('about.toolsLabel')} className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-            {TOOLS.map((tool) => (
-              <li key={tool.name} className="group flex min-h-26 flex-col items-center justify-center gap-3 border border-primary px-2 py-4 text-center text-label text-primary hover:border-accent hover:text-accent">
-                <ToolIcon logo={tool.logo} icon={tool.icon} />
-                {tool.name}
-              </li>
-            ))}
-          </ul>
+          {/* A largura da coluna decide: 4 em linha, 2×2 ou 1 por linha, nunca 3 + 1 */}
+          <div className="@container mt-8">
+            <ul aria-label={t('about.toolsLabel')} className="grid justify-start gap-2 @min-[20rem]:grid-cols-[repeat(2,max-content)] @min-[39rem]:flex">
+              {TOOLS.map((tool) => (
+                <li key={tool.name} className="group flex h-9 items-center gap-2 border border-primary/40 px-2.5 text-label text-primary hover:border-accent hover:text-accent">
+                  <ToolIcon logo={tool.logo} icon={tool.icon} />
+                  {tool.name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

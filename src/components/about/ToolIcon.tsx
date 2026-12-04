@@ -4,7 +4,7 @@ const logos = import.meta.glob<string>('/src/assets/tools/*.{svg,png,webp}', { e
 
 type ToolIconProps = {
   logo: string // nome do arquivo, sem extensão
-  icon: string // caminho SVG em grade 8×8
+  icon: string // caminho SVG em grade 16×16
 }
 
 export function ToolIcon({ logo, icon }: ToolIconProps) {
@@ -12,12 +12,12 @@ export function ToolIcon({ logo, icon }: ToolIconProps) {
 
   return (
     // Só o ícone pula no hover (D31): a ferramenta não é clicável, então não ganha sombra
-    <span aria-hidden="true" className="flex h-8 items-center justify-center motion-safe:transition-[translate] motion-safe:duration-200 motion-safe:ease-[steps(2)] motion-safe:group-hover:-translate-y-1.5">
+    <span aria-hidden="true" className="flex motion-safe:transition-[translate] motion-safe:duration-200 motion-safe:ease-[steps(2)] motion-safe:group-hover:-translate-y-1.5">
       {file ? (
-        // A logo é só letras, mais larga que alta: manda a altura (24px, a do desenho do Motion Design)
-        <img src={file} alt="" width={32} height={32} loading="lazy" decoding="async" className="h-6 w-auto" />
+        // A logo é só letras, mais larga que alta: manda a altura (12px, perto da dos desenhos)
+        <img src={file} alt="" width={32} height={32} loading="lazy" decoding="async" className="h-3 w-auto" />
       ) : (
-        <svg viewBox="0 0 8 8" shapeRendering="crispEdges" className="size-8 fill-current">
+        <svg viewBox="0 0 16 16" shapeRendering="crispEdges" className="size-4 fill-current">
           <path d={icon} />
         </svg>
       )}

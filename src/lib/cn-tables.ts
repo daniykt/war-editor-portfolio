@@ -25,11 +25,11 @@ const DZ = (s: string): Int32Array => {
     }
     return out
 }
-const GROUP_COUNT = 150
+const GROUP_COUNT = 148
 const customValidatorNames: string[] = []
-const edgeStart = PS(U("C2003013000213000021200020004000021200100120020071002000000300060000002200210120030003010203002001000"))
-const labelStart = PS(U("1111411152111111911654111566441111252349733332311151415241311117116461111111132512234535312152455117"))
-const labelText = "abcdeasefghinsetlemoprstunderlinewznimatespectasisgo-coniclinearradialrderttom-btyolursor-spantartecorationurationilllexontromaprid-xy-cols-ringxadingftax-wbin-lrtx-screenhwpacityrderutlineblrtxyioghtngundedw-b-spantarthrinkizetrokeextorapckingnsformitionlate-xy-offset"
+const edgeStart = PS(U("C20030130002130000212000200040000212001001020071002000000300060000002200210120030003010203002001000"))
+const labelStart = PS(U("11114111521111119116541115664411112523497333323111525241311117116461111111132512234535312152455117"))
+const labelText = "abcdeasefghinsetlemoprstunderlinewznimatespectasisgo-coniclinearradialrderttom-btyolursor-spantartecorationurationilllexontromaprid-xy-cols-xadingftax-wbin-lrtx-screenhwpacityrderutlineblrtxyioghtngundedw-b-spantarthrinkizetrokeextorapckingnsformitionlate-xy-offset"
 // pre-order tree: targets derived from edge counts via subtree sizes
 const edgeTarget = (() => {
     const N = edgeStart.length - 1
@@ -48,17 +48,17 @@ const edgeTarget = (() => {
     }
     return out
 })()
-const nodeGroup = U("0000000040406089:0000000000000}0000000}0000N000000S00000000000]0000000000f0hi00000l000000000uv000000", 1)
+const nodeGroup = U("0000000040406089:0000000000000{0000000{000000000Q00000000000[0000000000d0fg00000j000000000st000000", 1)
 // vlists = op-pattern pool + per-list refs; the engine indexes these directly
 const vlistPat = PS(U("2355363463335351376"))
 const vlistOps = U("3242348325F@0326325B:0325B:432553:032532032542H<C=13258432588325B:;0328B:032")
-const vlistRef = U("01234056667440890:;<:===47757=7>?=7>====946=======75@@4497AB:7000779>4")
-const vlistGroup = DZ("002002000020200100004002002002002002000200200202002002002020020020200200200200200200200020002002002000200200020000020020002000020020020020020020020020020020020020020020020002002002002002002002002000200020020020020020002020202000200020020000200")
+const vlistRef = U("01234056667440890:;<:===4777=7>?=7>====946=======75@@4497AB:7000779>4")
+const vlistGroup = DZ("002002000020200100004002002002002002000200200202002002002020020020200200200200200200200020002000200200020000020020002000020020020020020020020020020020020020020020020002002002002002002002002000200020020020020020002020202000200020020000200")
 // nodeVlist rebuilt sparse: (anchor deltas, vlist ids)
 const nodeVlist = (() => {
-    const out = new Int32Array(101).fill(-1)
-    const A = DZ("4242422442224422422422244242242424224222224222222222624224242242244242422")
-    const V = DZ("0222202222222022222222222222222222222222222222222222222220222222222222222")
+    const out = new Int32Array(99).fill(-1)
+    const A = DZ("424242244222442242242224424222424224222224222222222624224242242244242422")
+    const V = DZ("022220222222202222222222222222222222222222222222222222220222222222222222")
     for (let i = 0; i < A.length; i++) out[A[i]!] = V[i]!
     return out
 })()
@@ -70,8 +70,8 @@ const SETS = "container | block contents flow-root hidden inline inline-block in
     }
     return tails
 })
-const AA = DZ("0000000000000000000000424206@44224224200264242264244422222622222222624224262400000444242422")
-const AG = DZ("Æ222222222222222222222ï22îë0>20222422Ð2Ï2622222622222222224¢22222222202442~EH22}22222222")
+const AA = DZ("0000000000000000000000424206@44224224200264242224244422222622222222624224262400000444242422")
+const AG = DZ("Â222222222222222222222ë22êç0>20222422Ì2Ë2622222222222222224¢22222222202442~EH22}22222222")
 const AS = DZ("022222222222222222222222222258214222=@22220022O0RQT222300062A000000K`20Y21\\_b22222or2220orq")
 const litAnchor = new Int32Array(427)
 const litGroup = new Int32Array(427)
@@ -100,12 +100,12 @@ const poolOffsets = new Int32Array(540)
     }
 }
 // conflict adjacency (engine builds claim bitmask CSR at init)
-const adjGid = DZ(":26D8:6D8:28286R`2")
+const adjGid = DZ(":26D8:2D8:28286R`2")
 const adjStart = PS(U("::432:44:44>223267"))
-const adjTgt = DZ("ĸĥĨ222įĲĳĶ2222222222I2į19Ču2<È2222K^Ê2¥UØ2Í1H2¬222µ132´2³1¸2µ5Â222³¶2222222212£:À2_b1HvÖHvº")
-const patGid = U("o")
-const patTgt = U("P")
-const postfixLookupGroups = U("Å")
+const adjTgt = DZ("ĴġĤ222īĮįĲ2222222222I2ī19Ĉq28È2222KZÊ2¥UØ2Í1H2¬222µ132´2³1¸2µ5Â222³¶2222222212£6À2_b1DvÒDv¶")
+const patGid = U("m")
+const patTgt = U("N")
+const postfixLookupGroups = U("Ã")
 const orderSensitiveModifiers = "* ** after backdrop before details-content file first-letter first-line marker placeholder selection"
 export default {
     GROUP_COUNT, customValidatorNames, edgeStart, labelStart, labelText,

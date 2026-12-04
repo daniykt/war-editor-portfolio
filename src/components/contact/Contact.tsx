@@ -26,7 +26,7 @@ export function Contact() {
           <ul className="mt-4 flex flex-col gap-3 text-body text-text">
             <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 md:grid-cols-[6.5rem_minmax(0,1fr)]">
               <span aria-hidden="true">Instagram</span>
-              <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 border border-primary/60 px-4 text-primary hover:bg-primary hover:text-bg">
+              <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 border border-primary/60 px-4 text-primary lift-pixel">
                 <span className="sr-only">Instagram</span>
                 <span>@{CONTACT.instagram.handle}</span>
                 <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -35,9 +35,9 @@ export function Contact() {
             </li>
             <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 md:grid-cols-[6.5rem_minmax(0,1fr)]">
               <span>Discord</span>
-              <div className="flex flex-wrap items-center">
+              <div className="flex flex-wrap items-center gap-3">
                 <span data-cursor="native" className="inline-flex min-h-11 items-center border border-primary/60 px-4 text-primary select-all">{CONTACT.discord}</span>
-                <CopyButton value={CONTACT.discord} className="-ml-px lg:h-11" />
+                <CopyButton value={CONTACT.discord} className="lg:h-11" />
               </div>
             </li>
           </ul>

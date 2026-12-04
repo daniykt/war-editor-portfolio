@@ -44,7 +44,7 @@ export function Hero() {
 
           <m.a
             href="#contact"
-            className="mt-8 hidden h-14 items-center lg:inline-flex xl:mt-12 px-16 bg-accent text-label text-bg"
+            className="mt-8 hidden h-14 items-center lg:inline-flex xl:mt-12 px-16 bg-accent text-label text-bg lift-pixel"
             variants={cta}
             initial="hidden"
             animate={hookDone ? 'visible' : 'hidden'}

@@ -1,5 +1,6 @@
 import { ChapterTitle } from '@/components/chapter/ChapterTitle'
 import { VideoCard } from '@/components/video/VideoCard'
+import { useReveal } from '@/hooks/useReveal'
 import { videos, type Video, type VideoCategory } from '@/data/videos'
 import type { TranslationKey } from '@/i18n/types'
 import { useTranslation } from '@/i18n/useTranslation'
@@ -28,6 +29,7 @@ export function VideoSection({ id, number, category, titleKey, source = videos, 
   const { t } = useTranslation()
   const label = t(categoryLabel[category])
   const titleId = `${id}-title`
+  const { listRef, delayOf } = useReveal<HTMLUListElement>()
 
   const own = source.filter((video) => video.category === category)
   const portrait = own.filter((video) => video.format === 'portrait').slice(0, MAX_PORTRAIT)
@@ -43,13 +45,17 @@ export function VideoSection({ id, number, category, titleKey, source = videos, 
 
       {ordered.length > 0 && (
         // Mobile: 1 coluna. md: vertical + 3 empilhados. lg: 3 colunas, vertical ocupando 2 linhas.
-        <ul className="mt-4 grid grid-cols-1 gap-4 md:mx-auto md:mt-18 md:max-w-172 md:grid-cols-2 lg:max-w-none lg:grid-cols-3 lg:gap-6">
+        <ul ref={listRef} className="mt-4 grid grid-cols-1 gap-4 md:mx-auto md:mt-18 md:max-w-172 md:grid-cols-2 lg:max-w-none lg:grid-cols-3 lg:gap-6">
           {ordered.map((video, i) => {
             const isPortrait = video.format === 'portrait'
+            const delay = delayOf(i) // undefined: ainda não apareceu na tela
             return (
               <li
                 key={video.id}
+                style={{ animationDelay: delay ? `${delay}ms` : undefined }}
                 className={cn(
+                  // Entrada igual à do vídeo do topo
+                  delay === undefined ? 'motion-safe:opacity-0' : 'motion-safe:animate-entrada',
                   isPortrait && 'mx-auto w-full max-w-65 md:max-w-none md:row-span-3 lg:row-span-2',
                   video === featured && 'lg:col-span-2',
                 )}

@@ -78,7 +78,7 @@ export function VideoCard({ video, number, title, label, priority = false, play 
           // Texto visível inteiro e na mesma ordem (WCAG 2.5.3); fixo porque a categoria vira "WATCH ▶" no hover/foco
           aria-label={`${index} ${title} ${label}. ${t('video.watchLabel')}`}
           className={cn(
-            'group relative block w-full cursor-pointer overflow-hidden bg-surface text-left',
+            'group relative block w-full cursor-pointer overflow-hidden bg-surface text-left lift-pixel',
             isPortrait ? 'aspect-[9/16]' : 'aspect-video',
             // Entrada do topo: sobe em saltos, como as palavras do gancho
             priority && !entered && 'motion-safe:opacity-0',

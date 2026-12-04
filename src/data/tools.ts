@@ -1,7 +1,7 @@
-// icon: desenho próprio em grade 8×8. logo: nome do arquivo opcional em src/assets/tools/
+// icon: desenho próprio em grade 16×16. logo: nome do arquivo opcional em src/assets/tools/
 export const TOOLS = [
-  { name: 'Premiere Pro', logo: 'premiere-pro', icon: 'M0 1h8v1H0zM0 6h8v1H0zM0 2h1v4H0zM7 2h1v4H7zM3 2h1v4H3z' },
-  { name: 'After Effects', logo: 'after-effects', icon: 'M2 0h6v2H2zM1 3h6v2H1zM0 6h6v2H0z' },
-  { name: 'Motion Design', logo: 'motion-design', icon: 'M0 5h2v2H0zM2 3h1v1H2zM3 2h1v1H3zM4 1h4v4H4z' },
-  { name: 'Sound Design', logo: 'sound-design', icon: 'M0 3h1v2H0zM2 1h1v6H2zM4 0h1v8H4zM6 2h1v4H6z' },
+  { name: 'Premiere Pro', logo: 'premiere-pro', icon: 'M1 5h5v3h-5zM10 5h5v3h-5zM1 10h5v3h-5zM10 10h2v3h-2zM13 10h2v3h-2zM7 3h2v12h-2zM6 1h4v2h-4z' },
+  { name: 'After Effects', logo: 'after-effects', icon: 'M3 10h1v1h-1zM2 11h3v1h-3zM1 12h5v1h-5zM2 13h3v1h-3zM3 14h1v1h-1zM12 1h1v1h-1zM11 2h3v1h-3zM10 3h5v1h-5zM11 4h3v1h-3zM12 5h1v1h-1zM6 11h2v1h-2zM8 9h1v2h-1zM9 7h1v2h-1zM10 6h1v1h-1z' },
+  { name: 'Motion Design', logo: 'motion-design', icon: 'M9 3h6v6h-6zM1 12h2v2h-2zM4 10h2v2h-2zM6 8h2v2h-2z' },
+  { name: 'Sound Design', logo: 'sound-design', icon: 'M1 6h2v4h-2zM4 3h2v10h-2zM7 1h2v14h-2zM10 4h2v8h-2zM13 6h2v4h-2z' },
 ] as const

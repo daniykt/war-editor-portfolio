@@ -11,16 +11,19 @@ export function About() {
   const { t } = useTranslation()
 
   return (
-    <section id="about" aria-labelledby="about-title" className="container-page pt-24 md:pt-40">
+    // lg: a âncora rola 80px a mais, para o título e o retrato começarem logo abaixo do header
+    <section id="about" aria-labelledby="about-title" className="container-page pt-24 md:pt-40 lg:-scroll-mt-20">
       <ChapterTitle
         number={4}
         id="about-title"
         eyebrow={t('sections.about.eyebrow')}
         title={t('sections.about.title')}
+        fit
       />
 
-      <div className="mt-8 grid gap-8 md:mt-18 lg:grid-cols-12 lg:gap-6">
-        <div className="w-full max-w-lg lg:col-span-5 lg:max-w-none">
+      <div className="mt-8 grid gap-8 md:mt-18 lg:mt-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+        {/* lg: o retrato (4:5) acompanha a altura da tela; 18rem é o mínimo em telas baixas */}
+        <div className="w-full max-w-lg lg:w-[min(32.5rem,max(18rem,calc((100svh-15.625rem)*0.8)))]">
           <TiltCard>
             <PortraitStage photo={felipe} alt={t('about.photoAlt')}>
               <LowerThird overPhoto name="Felipe Guerra" detail={`${t('about.role')} · War Editor`} />
@@ -28,7 +31,7 @@ export function About() {
           </TiltCard>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
+        <div className="lg:max-w-158 lg:self-center">
           <p className="text-lead text-balance text-text">{t('about.lead')}</p>
           <p className="mt-4 text-body text-pretty text-text/80">
             {t('about.bodyStart')}

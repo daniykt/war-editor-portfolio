@@ -52,7 +52,7 @@ export function PortraitStage({ photo, alt, children }: PortraitStageProps) {
       initial={reduceMotion || seen ? false : 'hidden'}
       animate={reduceMotion || seen ? 'visible' : 'hidden'}
       onViewportEnter={() => setSeen(true)}
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 0.65 }} // as mãos saem com o retrato já à vista
     >
       <svg viewBox="0 0 400 500" aria-hidden="true" className="absolute inset-0 size-full">
         <circle cx={CENTER.x} cy={CENTER.y} r={DISC_RADIUS} className="fill-primary" />

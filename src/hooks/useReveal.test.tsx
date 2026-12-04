@@ -46,6 +46,20 @@ describe('useReveal', () => {
     expect(unobserve).toHaveBeenCalledTimes(2)
   })
 
+  it('item que recebe foco antes de aparecer é mostrado sem animação e não muda depois', () => {
+    vi.stubGlobal('IntersectionObserver', IntersectionObserverMock)
+    render(<List />)
+    const [a, b] = screen.getAllByRole('listitem')
+
+    act(() => {
+      b.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    })
+    expect(delays()).toEqual(['undefined', 'null', 'undefined'])
+
+    notify([{ target: a, isIntersecting: true }])
+    expect(delays()).toEqual(['0', 'null', 'undefined'])
+  })
+
   it('sem IntersectionObserver mostra tudo', () => {
     vi.stubGlobal('IntersectionObserver', undefined)
     render(<List />)

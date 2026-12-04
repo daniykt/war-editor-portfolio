@@ -55,6 +55,13 @@ describe('About', () => {
     expect(within(list).queryByRole('button')).not.toBeInTheDocument()
   })
 
+  it('Premiere e After Effects usam o arquivo de logo; as outras, o desenho próprio', () => {
+    renderAbout()
+    const items = within(screen.getByRole('list', { name: 'Editing tools and skills' })).getAllByRole('listitem')
+    expect(items.map((item) => item.querySelector('img') !== null)).toEqual([true, true, false, false])
+    expect(items[0].querySelector('img')).toHaveAttribute('alt', '')
+  })
+
   it('destaca "detail-first workflow" com a cor de destaque', () => {
     renderAbout()
     expect(screen.getByText('detail-first workflow')).toHaveClass('text-accent')

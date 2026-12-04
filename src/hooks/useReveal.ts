@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 const STAGGER_MS = 200
 
 // Marca cada filho da lista na primeira vez que aparece na tela.
-// Os que aparecem juntos entram em fila; delayOf(i) devolve o atraso, ou undefined se ainda não apareceu.
+// Os que aparecem juntos entram em fila. delayOf(i) devolve o atraso, undefined se ainda não apareceu
+// ou null se o teclado chegou antes (mostra na hora, sem animação).
 export function useReveal<T extends HTMLElement>() {
   const listRef = useRef<T>(null)
-  const [delays, setDelays] = useState<Record<number, number>>({})
+  const [delays, setDelays] = useState<Record<number, number | null>>({})
   const supported = typeof IntersectionObserver !== 'undefined'
 
   useEffect(() => {
@@ -32,7 +33,18 @@ export function useReveal<T extends HTMLElement>() {
       { threshold: 0.15, rootMargin: '0px 0px -12% 0px' },
     )
     items.forEach((item) => observer.observe(item))
-    return () => observer.disconnect()
+    // Foco num item ainda oculto: animar a partir do invisível esconderia o foco
+    const showFocused = (event: Event) => {
+      const index = items.findIndex((item) => item.contains(event.target as Node))
+      if (index < 0) return
+      observer.unobserve(items[index])
+      setDelays((previous) => (previous[index] === undefined ? { ...previous, [index]: null } : previous))
+    }
+    list.addEventListener('focusin', showFocused)
+    return () => {
+      list.removeEventListener('focusin', showFocused)
+      observer.disconnect()
+    }
   }, [])
 
   const delayOf = (index: number) => (supported ? delays[index] : 0)

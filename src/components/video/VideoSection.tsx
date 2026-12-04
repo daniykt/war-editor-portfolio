@@ -51,17 +51,16 @@ export function VideoSection({ id, number, category, titleKey, source = videos, 
           <ul ref={listRef} className="mt-4 grid grid-cols-1 gap-4 md:mx-auto md:mt-18 lg:mt-8 md:max-w-172 md:grid-cols-2 lg:max-w-none lg:grid-cols-3 lg:gap-6">
             {ordered.map((video, i) => {
               const isPortrait = video.format === 'portrait'
-              const delay = delayOf(i) // undefined: ainda não apareceu na tela
+              const delay = delayOf(i) // undefined: ainda não apareceu na tela; null: mostrado pelo foco
               return (
                 <li
                   key={video.id}
                   // Nas seções a subida é maior (32px) que a do topo (16px)
                   style={{ '--entrada-y': '32px', animationDelay: delay ? `${delay}ms` : undefined } as CSSProperties}
                   className={cn(
-                    // Antes de aparecer não recebe clique; se o teclado chegar nele, aparece na hora
-                    delay === undefined
-                      ? 'motion-safe:pointer-events-none motion-safe:opacity-0 motion-safe:focus-within:pointer-events-auto motion-safe:focus-within:opacity-100'
-                      : 'motion-safe:animate-entrada',
+                    // Antes de aparecer não recebe clique
+                    delay === undefined && 'motion-safe:pointer-events-none motion-safe:opacity-0',
+                    typeof delay === 'number' && 'motion-safe:animate-entrada',
                     isPortrait && 'mx-auto w-full max-w-65 md:max-w-none md:row-span-3 lg:row-span-2',
                     video === featured && 'lg:col-span-2',
                   )}

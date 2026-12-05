@@ -21,6 +21,10 @@
 
 <img src="docs/assets/telas.png" alt="Quatro telas do site no celular: abertura, depoimentos, sobre e contato" width="100%">
 
+<br>
+
+<img src="docs/assets/tela-desktop.png" alt="Abertura do site no computador" width="100%">
+
 </div>
 
 ---
@@ -45,7 +49,8 @@ O visual segue o Custom Editing Kit do War: fundo escuro, creme, azul claro, fon
 | **Depoimentos** | Fala, foto, canal e número de inscritos de cada cliente |
 | **Sobre** | Retrato com as mãos em pixel art, texto e ferramentas |
 | **Contato** | Copiar o e-mail, abrir o app de e-mail, Instagram e Discord |
-| **Rodapé** | YouTube, idioma e crédito |
+| **Faixa** | Texto grande que anda com a rolagem, entre os vídeos e os depoimentos |
+| **Rodapé** | Voltar ao topo, YouTube, idioma e crédito |
 | **Idioma** | Segue o navegador (PT ou EN) e guarda a escolha do toggle |
 
 <details>
@@ -58,6 +63,9 @@ O visual segue o Custom Editing Kit do War: fundo escuro, creme, azul claro, fon
 - **Capítulos e depoimentos:** número, título e faixa entram em passos quando aparecem na tela.
 - **Idioma:** a troca faz uma varredura em degraus de pixel, nos navegadores com View Transitions.
 - **Card do retrato:** inclina com o mouse.
+- **Cursor:** com mouse, uma mão em pixel art acompanha o ponteiro; campos de texto e o player mantêm o cursor do sistema.
+- **Modal de vídeo:** abre a partir do card clicado.
+- **Som no clique:** efeitos curtos em links e botões, só com mouse.
 - **Reduzir movimento:** com a opção ativa no sistema, os deslocamentos são desativados.
 
 </details>
@@ -152,7 +160,7 @@ Não há back-end nem banco de dados. O site é estático.
 
 | Testes | Idiomas | Vídeos |
 |:-:|:-:|:-:|
-| **101** | **2** | **8 + showreel** |
+| **211** | **2** | **8 + showreel** |
 
 </div>
 
@@ -208,17 +216,19 @@ O CI roda lint, testes e build em cada pull request e a cada push na `main`.
 war-editor-portfolio/
 ├── .github/            # CI e modelo de issue
 ├── docs/assets/        # imagens deste README
-├── public/             # favicon e imagem de compartilhamento
+├── public/             # favicon, imagens de compartilhamento e do showreel, robots.txt
 └── src/
     ├── assets/         # imagens importadas pelo código
     ├── components/
     │   ├── about/       # seção Sobre: retrato e inclinação do card
     │   ├── chapter/     # título de capítulo das seções
     │   ├── contact/     # seção Contato e botões de copiar
+    │   ├── cursor/      # cursor em forma de mão
     │   ├── feedback/    # depoimentos
     │   ├── hero/        # seção Hero e a frase animada
     │   ├── layout/      # Nav, toggle de idioma e Footer
     │   ├── lower-third/ # faixa com nome e função
+    │   ├── strip/       # faixa de texto que anda com a rolagem
     │   ├── ui/          # componentes shadcn/ui
     │   ├── video/       # card, seção e modal de vídeo
     │   └── Styleguide.tsx  # referência visual (não usada na aplicação)
@@ -239,12 +249,7 @@ war-editor-portfolio/
 
 <br>
 
-Vercel, pela CLI:
-
-```bash
-npx vercel         # preview
-npx vercel --prod  # produção
-```
+A Vercel está ligada ao repositório: cada pull request gera uma prévia, e o merge na `main` publica em produção.
 
 O título, a descrição e as tags Open Graph estão no `index.html`. A imagem de compartilhamento é `public/og-image.jpg` (1200 × 630). `og:url` e `og:image` usam o endereço `https://war-editor-portfolio.vercel.app`: se o domínio mudar, atualize o `index.html`.
 
@@ -261,6 +266,12 @@ O título, a descrição e as tags Open Graph estão no `index.html`. A imagem d
 - **Fim de linha:** LF em todos os arquivos de texto, definido no `.gitattributes` e no `.editorconfig`. No Windows, não é preciso alterar o `core.autocrlf`.
 
 </details>
+
+---
+
+## Direitos
+
+Todos os direitos reservados. O código está disponível para consulta; vídeos, marca, retrato e artes pertencem aos respectivos titulares. Veja o [LICENSE](LICENSE).
 
 ---
 

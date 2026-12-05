@@ -23,8 +23,8 @@ export function Contact() {
           <CopyEmailButton email={CONTACT.email} />
           <a href={`mailto:${CONTACT.email}`} className="mt-2 flex min-h-11 w-fit items-center text-caption text-primary underline underline-offset-4 hover:text-accent">{t('contact.openApp')}</a>
           <p className="mt-6 border-t border-primary/40 pt-5 text-label text-primary/60">{t('contact.elsewhere')}</p>
-          <ul className="mt-4 flex flex-col gap-3 text-body text-text">
-            <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 md:grid-cols-[6.5rem_minmax(0,1fr)]">
+          <ul className="mt-4 flex flex-col gap-5 text-body text-text md:gap-3">
+            <li className="grid items-center gap-2 md:grid-cols-[6.5rem_minmax(0,1fr)] md:gap-3">
               <span aria-hidden="true">Instagram</span>
               <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 border border-primary/60 px-4 text-primary lift-pixel">
                 <span className="sr-only">Instagram</span>
@@ -33,11 +33,11 @@ export function Contact() {
                 <span className="sr-only">{t('common.newTab')}</span>
               </a>
             </li>
-            <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 md:grid-cols-[6.5rem_minmax(0,1fr)]">
+            <li className="grid items-center gap-2 md:grid-cols-[6.5rem_minmax(0,1fr)] md:gap-3">
               <span>Discord</span>
               <div className="flex flex-wrap items-center gap-3">
                 <span data-cursor="native" className="inline-flex min-h-11 items-center border border-primary/60 px-4 text-primary select-all">{CONTACT.discord}</span>
-                <CopyButton value={CONTACT.discord} className="lg:h-11" />
+                <CopyButton value={CONTACT.discord} className="px-2 md:px-4 lg:h-11" />
               </div>
             </li>
           </ul>

@@ -37,7 +37,7 @@ export function Contact() {
               <span>Discord</span>
               <div className="flex flex-wrap items-center gap-3">
                 <span data-cursor="native" className="inline-flex min-h-11 items-center border border-primary/60 px-4 text-primary select-all">{CONTACT.discord}</span>
-                <CopyButton value={CONTACT.discord} className="lg:h-11" />
+                <CopyButton value={CONTACT.discord} className="px-2 md:px-4 lg:h-11" />
               </div>
             </li>
           </ul>
